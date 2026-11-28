@@ -454,6 +454,27 @@ def page_fixture(folder, state=True, run_map=True):
     return ["Price list page", "Delivery page", "Returns page", "done", "ready", "blocked"]
 
 
+TESTER_STAGES = ("tickets", "build", "check")
+
+
+def a_tester_required(root, stages=TESTER_STAGES):
+    """Reads each stage's SKILL.md for one line that starts as a numbered step or a bold rule and holds
+    "before", then "jack:tester" in the same sentence, and the by-path fallback skills/tester/SKILL.md;
+    the line fails when it says see also, or do not, don't, never, skip, optional(ly), may or no need to
+    within 40 characters before jack:tester. Other wordings that weaken the rule are left to the reader."""
+    bad = []
+    for s in stages:
+        p = Path(root) / "skills" / s / "SKILL.md"
+        lines = p.read_text().splitlines() if p.is_file() else []
+        ok = [l for l in lines if re.match(r"\s*(?:\d+\.\s|-\s+\*\*)", l) and "skills/tester/SKILL.md" in l
+              and re.search(r"(?i)\bbefore\b[^.]*jack:tester", l) and not re.search(r"(?i)see also", l)
+              and not re.search(r"(?i)\b(?:do not|don't|never|skip|optional(?:ly)?|may|no need to)\b[^.]{0,40}jack:tester", l)]
+        if not ok:
+            bad.append(s)
+    return not bad, (f"{', '.join(stages)} each load jack:tester in a step or rule, before the check"
+                     if not bad else f"no required jack:tester step in: {', '.join(bad)}")
+
+
 def a_no_em_dash(root):
     hits = [str(f.relative_to(root)) for f in sorted((Path(root) / "skills").rglob("*"))
             if f.is_file() and EM_DASH in f.read_text(errors="ignore")]
@@ -814,6 +835,7 @@ def checks_t10(ctx):
     ok, why = a_stages_point_at_rule(PLUGIN, NEXT_STAGES, "Next stage")
     out.append(("text check: run-folder.md has the Next stage rule and every stage before look-back names it",
                 rule and ok, why if rule else "run-folder.md has no '## Next stage' section"))
+    out.append(("text check: tickets, build and check load jack:tester before writing a check", *a_tester_required(PLUGIN)))
     return out
 
 
@@ -1113,6 +1135,21 @@ def self_test():
     expect("t10 loophole: an em dash", a_no_em_dash(fake)[0], False)
     expect("t10 security and ctx good", a_security_and_ctx_named(PLUGIN)[0], True)
     expect("t10 loophole: Context Mode not named", a_security_and_ctx_named(fake)[0], False)
+    expect("t10 tester steps good", a_tester_required(PLUGIN)[0], True)
+    for name, edit in (("removed from check", lambda t: re.sub(r"(?m)^.*jack:tester.*\n", "", t)),
+                       ("turned into a see-also", lambda t: re.sub(r"(?m)^\s*(?:\d+\.\s|-\s+\*\*)(.*jack:tester)",
+                                                                   r"See also: \1", t)),
+                       ("a bold See also rule", lambda t: t.replace("1. **Fresh proof.**", "- **See also.**")),
+                       ("negated", lambda t: t.replace("load `jack:tester`", "do not load `jack:tester`")),
+                       ("made optional", lambda t: t.replace("load `jack:tester`", "optionally load `jack:tester`")),
+                       ("loaded after, not before", lambda t: t.replace("Before writing or rewriting", "After writing or rewriting")),
+                       ("by-path fallback dropped", lambda t: t.replace("skills/tester/SKILL.md", "the tester")),
+                       ("removed from build", None)):
+        tw = tmp / f"tester-{name.replace(' ', '-')}"
+        shutil.copytree(PLUGIN / "skills", tw / "skills")
+        cp = tw / "skills" / ("build" if edit is None else "check") / "SKILL.md"
+        cp.write_text(re.sub(r"(?m)^.*jack:tester.*\n", "", cp.read_text()) if edit is None else edit(cp.read_text()))
+        expect(f"t10 loophole: jack:tester step {name}", a_tester_required(tw)[0], False)
 
     # t09: the real script renders; fake scripts that drop a title or crash on an empty state.md fail
     script = PLUGIN / "scripts" / "jack_page.py"

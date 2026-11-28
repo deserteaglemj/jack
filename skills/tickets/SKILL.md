@@ -26,6 +26,7 @@ Shared files are in `${CLAUDE_PLUGIN_ROOT}/skills/jack/references/` (if that nam
 
 Each criterion is a check someone can run, with the result that passes.
 
+- **Built by jack:tester.** Before writing the first pass criterion, load `jack:tester` ("Loading a chosen skill" in `when-present.md`; when the Skill tool refuses, read `${CLAUDE_PLUGIN_ROOT}/skills/tester/SKILL.md` by path) and follow its steps 1 to 5: each criterion names the wrong result it catches, goes through the `Tested at:` or `Proved by:` interface, and says where its input and expected value come from.
 - **Code:** the `Tested at:` line names the public interface the tests go through. Criteria are behaviours seen through that interface ("export of 3 invoices returns a 3-row CSV").
 - **Not code** (writing, research, operations): replace `Tested at:` with `Proved by:` and name proof a reader can run: a link that opens, a count that matches its source, a file read back, a section present, a reviewer pass against a stated rubric.
 - An `[assumed]` fact the ticket depends on is its first criterion.

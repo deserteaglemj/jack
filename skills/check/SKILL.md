@@ -36,7 +36,7 @@ Every finding from any review gets a **verdict** (real, or dismissed with the re
 
 ## Per ticket, before `Status: done`
 
-1. **Fresh proof.** Run each pass criterion now and read the result. Tick a box only on a pass. A code ticket needs a `Red:` line; without one, prove the test was red: set the source change aside (`git stash`), run the test, see it fail, restore (`git stash pop`), and write the `Red:` line. A test that passes without the change proves nothing: rewrite it.
+1. **Fresh proof.** Run each pass criterion now and read the result. Tick a box only on a pass. A code ticket needs a `Red:` line; without one, prove the test was red: set the source change aside (`git stash`), run the test, see it fail, restore (`git stash pop`), and write the `Red:` line. A test that passes without the change proves nothing: rewrite it (a ticket that must keep behaviour shows its failing twin instead, by jack:tester's step 6). Before writing or rewriting any check, here or in step 9, load `jack:tester` ("Loading a chosen skill" in `when-present.md`; when the Skill tool refuses, read `${CLAUDE_PLUGIN_ROOT}/skills/tester/SKILL.md` by path) and follow it.
    Done when every box is ticked on a result from this step, or a criterion failed.
 
 2. **Bad-pattern scan.** Search the ticket's change for every item under Do not in `facts.md` and every pitfall in `.jack/pitfalls.md`.
