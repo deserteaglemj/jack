@@ -294,3 +294,10 @@
 - **Why:** the gate forced a 148,000-token scout on one prompt; another session has uncommitted work in another project.
 - **Run:** [.jack/jack-scout/](.jack/jack-scout/) (rulings.md R6, R10, R13, R18)
 
+## 2026-11-28: the stage hook refuses a stop mid-run, once
+
+- **Decision:** on `Stop` the stage hook refuses the stop once when this session's active run has stages left and nothing in the background; after approval whatever the message ends on, in the interview only a message ending on its stage line with no question for the owner. It reverses "the stage hook stays advisory" (2026-11-28) for `Stop` only; the other two events stay advisory (Rulings R19 to R25)
+- **Why:** the owner asked for a guard on 2026-11-28 ("refuse once when this session's run has stages left and nothing in the background"), and real runs dropped mid-run: the owner ended up typing the next stage himself. The 2026-11-28 replay has not yet caught one after approval (every turn end it saw there had work in the background).
+- **Reverse it if:** a live session shows it refusing fair stops the off switch and the second stop do not cover, or Claude Code gives a native way to keep a turn going; then drop the `Stop` entry in `hooks/hooks.json`.
+- **Run:** [.jack/stage-chain-guard/](.jack/stage-chain-guard/) (rulings.md R19 to R25)
+

@@ -70,6 +70,6 @@ Done when every pick the round or ruling needs is challenged, weighed and record
 
 ## Questions to the owner
 
-- **Interview mode**: the owner answers the question rounds, then approves once, on the approval card that ends the interview (interview skill, step 7). That approval covers the intent and the ticket list. After it, ask him nothing.
+- **Interview mode**: the owner answers the question rounds, then approves once, on the approval card that ends the interview, or by his yes to the last round when it leaves nothing open (interview skill, step 7). That approval covers the intent and the ticket list. After it, ask him nothing.
 - **Auto and size gate**: ask him nothing at any point.
 - In every mode, a run never ends on a question. A stop is reported as a statement: "Waiting on the owner: <action>".

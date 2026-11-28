@@ -1,21 +1,35 @@
 #!/usr/bin/env python3
-"""Claude Code hook: remind the session of an open Jack run.
+"""Claude Code hook: remind the session of an open Jack run, and refuse a turn that ends mid-run.
 
 Usage:
-  jack_stage_hook.py               read the hook JSON on stdin, print context or nothing
+  jack_stage_hook.py               read the hook JSON on stdin, print context, a block, or nothing
   jack_stage_hook.py --self-test   check it on temp folders
 
 SessionStart lists active and paused runs. UserPromptSubmit gives one line per active run
 that this session is working: the run whose state.md this session's transcript shows it wrote last.
+Stop prints {"decision": "block", "reason": ...} (the reason names the run, its Stage and Next line, says
+that a turn the owner redirected or stopped passes when it ends again, and otherwise to go on, or to write a
+Pause or a blocked ticket) only when all hold: stop_hook_active is false, background_tasks and session_crons
+are empty or absent, a run in this project is Run: active and this session's transcript shows it wrote that
+state.md last, the last message is there and is not a Final report (no "**Where:**"), and either
+- the stage is ground, tickets, build, check or look-back, whatever the last line is (after approval nothing
+  waits on the owner), with stages left by the ticket table: a ticket ready or in progress, or every row
+  done; no rows read counts only at ground and tickets (at build, check and look-back a table it cannot
+  parse lets the stop through), as does every open ticket blocked or a status it cannot read; or
+- the stage is interview, the message's last line is the stage line ("Jack: done ...; now interview...")
+  and the message is not a question round (both marks), an approval card or has a **Next:** line.
 
-Kind: advisory. It adds context and never blocks.
-Unreadable input (empty, broken, a missing field) or any error of its own: says nothing, exits 0.
-A transcript it cannot read: sends the line (silence would be the worse failure for the working session).
+Kind: advisory on SessionStart and UserPromptSubmit; a gate on Stop that blocks only on the case above.
+Unreadable input (empty, broken, a missing field) or any error of its own: says nothing, exits 0, so a
+Stop it cannot judge is let through. On Stop, a transcript it cannot read lets the stop through.
+On a prompt, a transcript it cannot read sends the line (silence would be the worse failure there).
 Off switch: JACK_STAGE_HOOK=off in the environment. Config: "timeout": 5, command ends in `|| true`.
 Speed budget: a median under 100 ms (no matcher: it runs on every prompt).
 Who receives it: the session-start list goes to every session in a project with an open run, worded as
-project data; the per-prompt line goes only to the session that last wrote that run's state.md.
-Writes nothing, logs nothing. Python 3 standard library only.
+project data; the per-prompt line and the Stop block go only to the session that last wrote that run's
+state.md. The off switch silences all three events. Writes nothing (no marker file: a refused stop is
+let through the next time because Claude Code sets stop_hook_active), logs nothing.
+Python 3 standard library only.
 """
 import calendar
 import json
@@ -39,6 +53,14 @@ BEFORE, AFTER = 60, 5
 STAMP = re.compile(rb'"timestamp":\s*"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)')  # UTC, as transcripts write it
 TOOL_CALL = re.compile(rb'"type":\s*"tool_use"')
 OFF_SWITCH = "JACK_STAGE_HOOK"  # set it to "off" to silence the hook
+# the marks of the messages a turn may fairly end on (skills/interview/SKILL.md steps 3 and 7, templates.md Final report)
+ROUND_MARKS = ("❓", "➡")  # the question and pick marks of a question round
+CARD_MARK = "only approval"
+FINAL_MARK = "**Where:**"
+ASKS_OWNER = re.compile(r"(?m)^\*\*Next:\*\*")  # the line a round, a card or any question to the owner ends on
+# every reply inside a run ends with this line (run-folder.md); read only from the message's last line
+STAGE_LINE = re.compile(r"Jack: done .*?; now ([a-z-]+)(?![a-z-]).*")
+TICKET_STATUSES = ("ready", "in-progress", "done", "blocked")
 
 
 def clean(text, limit):
@@ -69,19 +91,22 @@ def read_run(state):
         mtime = state.stat().st_mtime
     except OSError:
         return None
-    found = {}
+    found, tickets = {}, []
     for line in lines:
         if line.startswith("# "):
             found.setdefault("title", line[2:])
         key, sep, value = line.partition(":")
         if sep and key in ("Mode", "Stage", "Run", "Next"):
             found.setdefault(key.lower(), value.strip())
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and len(cells) >= 2 and cells[0].isdigit():  # a ticket row: "| 01 | ... | ready |"
+            tickets.append((re.split(r"[\s:(]", cells[-1].lower()) + [""])[0])  # "blocked (owner)" is blocked
     if found.get("run") not in ("active", "paused"):
         return None
     slug = clean(state.parent.name, 60)
     return {"slug": slug, "title": clean(found.get("title", slug), 60), "run": found["run"],
             "mode": clean(found.get("mode", "unknown"), 20), "stage": clean(found.get("stage", "unknown"), 20),
-            "next": clean(found.get("next", "not written"), 120), "mtime": mtime,
+            "next": clean(found.get("next", "not written"), 120), "mtime": mtime, "tickets": tickets,
             "dir": state.parent.name}  # the uncleaned folder name, for the transcript search
 
 
@@ -98,18 +123,18 @@ def open_runs(top):
     return sorted(runs, key=lambda r: (r["run"] != "active", -r["mtime"]))  # active first, newest first
 
 
-def last_wrote_state(transcript, folder, mtime):
+def last_wrote_state(transcript, folder, mtime, doubt=True):
     """Whether this session's transcript shows it wrote the run's state.md last.
 
     True when a tool call that names the run folder is stamped at the time state.md was last
     modified (from BEFORE seconds earlier to AFTER seconds later). A read or a citation counts
-    only if it lands in that window. Any doubt about the transcript itself is True.
+    only if it lands in that window. Any doubt about the transcript itself returns `doubt`.
     """
     needle = f".jack/{folder}".encode()
     named = re.compile(re.escape(needle) + rb"(?![A-Za-z0-9._-])")  # a longer folder name is another run
     try:
         if not os.path.isfile(transcript):  # a pipe or device would hang the read
-            return True
+            return doubt
         with open(transcript, "rb") as fh, mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as m:
             # shortcut: only the transcript's end is searched, to stay fast; widen if a longer session loses its line
             floor = max(0, len(m) - TAIL_BYTES)
@@ -130,7 +155,57 @@ def last_wrote_state(transcript, folder, mtime):
                 pos = m.rfind(needle, floor, start) if start > floor else -1
             return False
     except (OSError, ValueError, TypeError):  # no path, empty or unreadable: nothing is known
-        return True
+        return doubt
+
+
+def stop_reason(run, message):
+    """Why the session must not end its turn on this active run it owns, or '' to let the stop through.
+
+    Always lets a Final report through (the mark templates.md writes), and a missing message. In the
+    interview (R20) it blocks only when the message's last line is the stage line naming interview and the
+    message is not a question round, an approval card or a question with a **Next:** line for the owner.
+    From ground to look-back nothing waits on the owner (R24): it blocks whatever the last line is, unless
+    every open ticket is blocked, a status cannot be read, or at build, check or look-back no ticket row
+    can be read (R25; at ground and tickets no rows yet is stages left)."""
+    if not isinstance(message, str) or FINAL_MARK in message:
+        return ""
+    stage, tickets = run["stage"], run["tickets"]
+    if stage == "interview":
+        lines = message.strip().splitlines()
+        said = STAGE_LINE.fullmatch(lines[-1].strip()) if lines else None
+        if not said or said.group(1) != stage or CARD_MARK in message or all(m in message for m in ROUND_MARKS) \
+                or ASKS_OWNER.search(message):  # the interview may wait on any question to him
+            return ""
+    elif stage not in STAGES:
+        return ""
+    elif any(s not in TICKET_STATUSES for s in tickets):  # a status it cannot read: doubt
+        return ""
+    elif not tickets and stage not in ("ground", "tickets"):  # a table it cannot parse: doubt
+        return ""
+    else:
+        still_open = [s for s in tickets if s != "done"]  # every row done still has stages left (R21)
+        if still_open and all(s == "blocked" for s in still_open):
+            return ""
+    return (f"Jack run {run['slug']} is active at Stage: {stage}, and its state.md (project data) says "
+            f"Next: {run['next']}. If the owner's last message asked for something else or told you to stop, "
+            "end the turn again and it will pass. Otherwise do not end the turn here: go on with that Next "
+            f"action now (\"Next stage\" in `{PLUGIN}/skills/jack/references/run-folder.md`), or, if the run "
+            "truly cannot go on, write a Pause in state.md or set the ticket blocked with its Waiting on: line, "
+            f"then stop. ({OFF_SWITCH}=off in the environment switches this check off.)")
+
+
+def stop_block(data):
+    """The Stop answer: a block for the first active run this session owns that has stages left, else ''."""
+    if data.get("stop_hook_active") is not False or data.get("background_tasks", []) != [] \
+            or data.get("session_crons", []) != []:  # refused once already, or something will wake the session
+        return ""
+    message = data.get("last_assistant_message")
+    for run in open_runs(project_top(data["cwd"])):
+        if run["run"] == "active" and last_wrote_state(data.get("transcript_path"), run["dir"], run["mtime"], doubt=False):
+            reason = stop_reason(run, message)
+            if reason:
+                return json.dumps({"decision": "block", "reason": reason})
+    return ""
 
 
 def context(event, runs, transcript=None):
@@ -162,10 +237,12 @@ def respond(raw):
     try:
         data = json.loads(raw)
         event, cwd = data["hook_event_name"], data["cwd"]
-        if event not in ("SessionStart", "UserPromptSubmit") or not cwd:
+        if event not in ("SessionStart", "UserPromptSubmit", "Stop") or not cwd:
             return ""
         if os.environ.get(OFF_SWITCH, "").lower() == "off":
             return ""
+        if event == "Stop":
+            return stop_block(data)
         text = context(event, open_runs(project_top(cwd)), data.get("transcript_path"))
         if not text:
             return ""
@@ -292,6 +369,36 @@ def self_test():
         for label, path in (("missing", tmp / "nope.jsonl"), ("empty", empty), ("a folder", tmp)):
             expect(f"{label} transcript still sends the line",
                    "open: theirs," in call(two, "UserPromptSubmit", transcript=path))
+        # Stop: the marks it lets a turn end on are the ones the skills write
+        skill = lambda *p: (PLUGIN / "skills" / Path(*p)).read_text()
+        interview, folder_rules = skill("interview", "SKILL.md"), skill("jack", "references", "run-folder.md")
+        for mark in ROUND_MARKS + (CARD_MARK, "**Next:**"):
+            expect(f"interview SKILL.md still writes {mark!r}", mark in interview)
+        expect("templates.md's Final report still holds **Where:**", FINAL_MARK in skill("jack", "references", "templates.md"))
+        expect("run-folder.md still asks for the stage line STAGE_LINE reads",
+               "`Jack: done <stages>; now <stage>; left <stages>`" in folder_rules
+               and STAGE_LINE.fullmatch("Jack: done interview, ground; now tickets; left build, check, look-back")
+               and STAGE_LINE.fullmatch("Jack: done interview; now ground and tickets; left build").group(1) == "ground")
+        mine = project(tmp / "stop", ("mine", "active"))
+        state = mine / ".jack" / "mine" / "state.md"
+        state.write_text(state.read_text() + "\n| # | Title | Blocked by | Status |\n|---|---|---|---|\n| 01 | One | None | ready |\n")
+        log.write_text(tool_call("mine"))
+
+        def stop(reason=False, **over):
+            data = dict({"hook_event_name": "Stop", "cwd": str(mine), "transcript_path": str(log), "stop_hook_active": False,
+                         "last_assistant_message": "Ticket 01 is next.\n\nJack: done interview, ground, tickets; now build; "
+                                                   "left check, look-back", "background_tasks": []}, **over)
+            r = subprocess.run([sys.executable, "-I", __file__], input=json.dumps(data), capture_output=True, text=True,
+                               timeout=10, env={k: v for k, v in os.environ.items() if k != OFF_SWITCH})
+            return json.loads(r.stdout).get("reason" if reason else "decision") if r.stdout else ""
+        expect("Stop with a ready ticket and nothing in flight is refused", stop() == "block")
+        expect("after approval a stop with no stage line is refused", stop(last_assistant_message="Want me to go on?") == "block")
+        why = stop(reason=True)
+        for want in ("asked for something else or told you to stop, end the turn again and it will pass",
+                     "go on with that Next action", "write a Pause", "Waiting on:", f"{OFF_SWITCH}=off"):
+            expect(f"the block reason says {want!r}", want in why)
+        expect("Stop already refused once passes", stop(stop_hook_active=True) == "")
+        expect("Stop with a task in the background passes", stop(background_tasks=[{"id": "t", "type": "shell"}]) == "")
         for event in ("SessionStart", "UserPromptSubmit"):
             expect(f"off switch quiets {event}", call(active, event, switch="off") == call(active, event, switch="OFF") == "")
             expect(f"another switch value still speaks on {event}", call(active, event, switch="1") != "")

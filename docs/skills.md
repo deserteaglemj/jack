@@ -1,4 +1,4 @@
-# The fourteen skills
+# The fifteen skills
 
 | Skill | Job |
 |---|---|
@@ -15,6 +15,7 @@
 | `hooker` | The hook skill: makes, changes or judges a Claude Code hook in seven steps, each ending on a check: earn it with a base rate, read the current spec, write a spec card of cases, pick the failure policy, test before wiring, wire and validate, prove it live and recount. Typed by hand (`/jack:hooker`) or named on a ticket. |
 | `skilly` | The skill-authoring skill: creates a skill, adapts an outside one, updates one, tests one, or runs a checkup across skills. Hard gates: a real need, no duplicate, a failing baseline before any skill text, security and licence vetting, and a proof file that `scripts/skilly_check.py gate` accepts. Typed by hand (`/jack:skilly`) or reached from a router. |
 | `scout` | The skill picker: scans every skill on the machine (yours, the project's, every installed plugin's), ranks them for the job in the conversation, and loads the best one. A paid Claude API judge ranks candidates when a key is present. Every Jack skill calls it, and one light per-prompt hook names the three closest skills. Starts by itself when you ask which skill to use. |
+| `tester` | The test-building skill: one method for a test or check that can actually fail, for code, hooks, skill text and work that is not code. The tickets, build and check stages load it before they write a check. Typed only. |
 | `offer` | The offer skill: builds, audits or fixes an offer (core deliverable, bonuses, guarantee, urgency, name, price and payment) behind evidence gates, with `marketing-psychology` as a reference pointer, FTC legal notes, and evals. Every new commitment stays a proposal until the owner approves it. Typed by hand (`/jack:offer`) or reached from a router. |
 
 The eight stage skills are typed by hand (`/jack:check`) or reached through `jack`. Each one also works alone, for example `/jack:check` on work Jack did not plan.

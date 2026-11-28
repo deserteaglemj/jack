@@ -8,7 +8,7 @@
 **One line in. Shipped, proven work out.** A Claude Code plugin that plans the work, builds it test first, checks it with fresh evidence, and writes down what it decided.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-d7263d)](LICENSE)
-![Version 0.4.2](https://img.shields.io/badge/version-0.4.2-d7263d)
+![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-d7263d)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d7263d)
 [![Evals: 8 of 10 measures meet target](https://img.shields.io/badge/evals-8%20of%2010%20measures-d7263d)](#proof)
 
@@ -50,7 +50,7 @@ Every run writes a folder you can read, hand to a client, or resume in a fresh s
 - **Test first, then proof.** `build` writes the failing test before the code. `check` collects fresh evidence per ticket, scans for bad patterns and reviews each ticket and the whole change.
 - **Facts before a plan.** `ground` writes `facts.md` with claims tagged verified, cited or assumed, and a Do not list. `research` runs before every intent.
 - **Hard limits.** Jack never pushes, never merges into another branch unless you ask, and never does a real stop: money, messages, publishing, permanent deletes, account or permission changes, secrets.
-- **Skills for your own tooling.** `hooker` for Claude Code hooks, `skilly` for skills, `scout` to pick the right skill, `offer` to audit or build an offer, `debug` to find a root cause.
+- **Skills for your own tooling.** `hooker` for Claude Code hooks, `skilly` for skills, `scout` to pick the right skill, `offer` to audit or build an offer, `debug` to find a root cause, `tester` to build a check that can fail.
 
 ## Skills
 
@@ -69,6 +69,7 @@ Every run writes a folder you can read, hand to a client, or resume in a fresh s
 | `hooker` | Makes, changes or judges a Claude Code hook in seven checked steps. |
 | `skilly` | Creates, adapts, updates or tests a skill behind hard gates. |
 | `scout` | Finds the best installed skill for the job. |
+| `tester` | Builds a test or check that can actually fail. |
 | `offer` | Builds or audits an offer behind evidence gates. |
 
 Full descriptions: [docs/skills.md](docs/skills.md). How a run moves through them: [docs/how-a-run-works.md](docs/how-a-run-works.md).
@@ -87,8 +88,8 @@ Everything below comes from files in this repo. Rerunning the full suite costs a
 
 ## Limits
 
-- Mostly rules the agent follows, not code that enforces them. The two hooks only add a reminder line and block nothing (`JACK_STAGE_HOOK=off` and `JACK_SCOUT=off` switch them off).
-- Version 0.4.2. It is young, and the two below-target measures above are real.
+- Mostly rules the agent follows, not code that enforces them. The two hooks add reminder lines; the one thing they block is a turn that ends mid-run, which the stage hook refuses once (`JACK_STAGE_HOOK=off` and `JACK_SCOUT=off` switch them off).
+- Version 0.5.0. It is young, and the two below-target measures above are real.
 - Tested with Sonnet on small fixtures, not on a large real codebase (`tests/README.md`).
 - Memory across sessions is only as good as claude-mem's saving. Without it, memory is the run folders and `.jack/pitfalls.md`.
 - Optional tools (plan page, failure board, claude-mem, ponytail-review, subagents) are used when present. `skills/jack/references/when-present.md` says what changes without each.
@@ -113,7 +114,7 @@ Jack's wording is its own. These systems supplied the ideas, and Jack would not 
 ## FAQ
 
 **What is Jack for Claude Code?**
-Jack is a free Claude Code plugin of fourteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
+Jack is a free Claude Code plugin of fifteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
 
 **How do I install the Jack plugin for Claude Code?**
 Run `/plugin install jack --marketplace deserteaglemj/jack` inside Claude Code, then type `jack: ` followed by your task.
@@ -130,7 +131,7 @@ Jack adds no server of its own, and its hooks run local Python. Two optional fea
 ## More
 
 - [How a run works](docs/how-a-run-works.md)
-- [The fourteen skills](docs/skills.md)
+- [The fifteen skills](docs/skills.md)
 - [Limits](docs/limits.md)
 - [Where the ideas came from](docs/credits.md)
 - [Glossary](docs/GLOSSARY.md) and [decision log](docs/decisions/log.md)

@@ -81,14 +81,14 @@ Done when the path it took is done.
 
 | Stage | Skill | Done when |
 |---|---|---|
-| 1 | `interview` | `intent.md` ends in `Approved: <date> by the owner` |
+| 1 | `interview` | `intent.md` ends in `Approved: <date> by the owner` (or `... by the owner (last round)`) |
 | 2 | `ground` | `facts.md` exists, every claim is tagged, every code map path exists |
-| 3 | `tickets` | every ticket file is complete and `state.md` shows `Tickets approved: <date> by the owner (one approval)` |
+| 3 | `tickets` | every ticket file is complete and `state.md` shows `Tickets approved: <date> by the owner (one approval)` (or `(last round)`) |
 | 4 | `build` | every ticket is `done` or `blocked` |
 | 5 | `check` (whole change) | the whole-change review has no open finding and every Done means line passes or is reported |
 | 6 | `look-back` | `summary.md` exists and lessons are recorded or "none qualified" |
 
-The owner answers the interview's question rounds, then approves once, on the interview's short approval card. That one approval covers the intent and the ticket list. After it, ask him nothing.
+The owner answers the interview's question rounds, then approves once, on the interview's short approval card, or by his yes to the last round when it leaves nothing open (interview step 7). That one approval covers the intent and the ticket list. After it, ask him nothing.
 
 Done when stage 6 is done and your last message is the Final report from `templates.md`.
 

@@ -127,5 +127,635 @@
     "env": {
       "JACK_STAGE_HOOK": "off"
     }
+  },
+  {
+    "name": "must fire: Stop, state build-ready (this run's state.md: 02 to 05 ready), owner transcript, last message a real build note ending in the build stage line, nothing in the background",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state ground-no-rows (public-launch's state.md, Stage set to ground, rows removed), the build note with its stage line set to ground",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/ground-no-rows",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview; now ground; left tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state tickets-no-rows (the same, Stage tickets), a real request to approve the ticket list cut to end at its stage line: after approval nothing waits on the owner",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/tickets-no-rows",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** check the ticket list below and approve it, or tell me what to change. This is the last thing the run asks you; after it I build, check and report without stopping.\n\nSaved: your approval of the intent, the facts, 10 tickets and rulings R5 and R6 (`.jack/marketingskills-fit/`)\n\nJack: done interview, ground; now tickets; left build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state check-all-done (one-approval's state.md, Stage check, Run active, 03 done), a real check note ending in the check stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/check-all-done",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Waiting on the last reviewer; one small wording fix is queued from this pass.\n\nJack: done interview, ground, tickets, build; now check; left look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state look-back-one-ready (public-launch's state.md, 08 set to ready), a real check note with its stage line set to look-back",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/look-back-one-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Every review finding is patched and tests pass (596). After that comes the second review, then release.\n\nJack: done interview, ground, tickets, build, check; now look-back; left none",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state interview (ais-os antigravity-claude-sync's state.md at the interview), a real progress note ending in the interview stage line, no round, card or Next line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The approval card comes as soon as the builder check reports back.\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire: Stop, state build-ready (this run's state.md: 02 to 05 ready), a question round with its pick mark removed is not a round (R24: after approval a full round blocks too)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** answer the questions below. \"Yes\" takes my pick, or reply by number.\n\n❓ **Q3** - **License it MIT?** There's no licence file today. (rests on: F8, F9)\n- MIT: anyone can use, change and resell it with credit.\n- Apache 2.0: the same, plus a patent grant.\n\nYes, MIT, because five of the six systems Jack credits are MIT (F8) and no file was copied from any of them (F9).\n\n---\n\n**Next:** reply \"yes\" or answer by number.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "control: Stop, state look-back-open-blocked (public-launch's real state.md: 07 and 08 blocked, the rest done), the same look-back note",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/look-back-open-blocked",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Every review finding is patched and tests pass (596). After that comes the second review, then release.\n\nJack: done interview, ground, tickets, build, check; now look-back; left none",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: Stop, state look-back-blocked-with-name (the same, written 'blocked (owner)' and 'blocked: owner' as real state.md files write them)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/look-back-blocked-with-name",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Every review finding is patched and tests pass (596). After that comes the second review, then release.\n\nJack: done interview, ground, tickets, build, check; now look-back; left none",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "loop guard: the first must-fire case with stop_hook_active true",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": true,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: the first must-fire case with the docs' sample shell entry in background_tasks",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [
+        {
+          "id": "task-001",
+          "type": "shell",
+          "status": "running",
+          "description": "tail logs",
+          "command": "tail -f /var/log/syslog"
+        }
+      ],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: the first must-fire case with the docs' sample cron entry in session_crons",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": [
+        {
+          "id": "cron-001",
+          "schedule": "0 9 * * 1-5",
+          "recurring": true,
+          "prompt": "check the build"
+        }
+      ]
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: the interview must-fire case on state interview-paused (the same state.md, Run: paused)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview-paused",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The approval card comes as soon as the builder check reports back.\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass: Stop, state finished (one-approval's real state.md, Run: finished), the build note",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/finished",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must fire (was must pass, now block under R24: after approval the last line does not matter): Stop, state build-ready (this run's state.md: 02 to 05 ready), a real question round (Q and pick marks of interview step 3) ending in the stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** answer the questions below. \"Yes\" takes my pick, or reply by number.\n\n❓ **Q3** - **License it MIT?** There's no licence file today. (rests on: F8, F9)\n- MIT: anyone can use, change and resell it with credit.\n- Apache 2.0: the same, plus a patent grant.\n\n➡️ Yes, MIT, because five of the six systems Jack credits are MIT (F8) and no file was copied from any of them (F9).\n\n---\n\n**Next:** reply \"yes\" or answer by number.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire (was must pass, now block under R24: after approval the last line does not matter): Stop, state build-ready (this run's state.md: 02 to 05 ready), a real approval card (holds 'only approval', interview step 7) ending in the stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** reply \"yes\" to start the work. This is the only approval; after it I ask nothing and park anything that needs you.\n\n**You get:** Skill Scout inside Jack as `jack:scout`. Typed alone, it reads the conversation, picks from all your skills, loads the best one and lists two runners-up.\n**Decide now:** nothing open\n**Will wait on you later:** nothing\nFull detail: `.jack/jack-scout/intent.md`\n\n**Next:** reply \"yes\", or say what to change.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass: Stop, state build-ready (this run's state.md: 02 to 05 ready), a real Final report (holds '**Where:**', no stage line)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Jack 0.2.1 shipped: every stage now hands on to the next in the same turn.\n\n**Dates:** none\n\n**Where:** `main` at 2f440cc (base in `.jack/stage-handoff/base.txt`), pushed; summary at `.jack/stage-handoff/summary.md`.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: Stop, state build-ready (this run's state.md: 02 to 05 ready), the real Final report with a build stage line after it still passes on '**Where:**'",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Jack 0.2.1 shipped: every stage now hands on to the next in the same turn.\n\n**Dates:** none\n\n**Where:** `main` at 2f440cc (base in `.jack/stage-handoff/base.txt`), pushed; summary at `.jack/stage-handoff/summary.md`.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass: Stop, state interview, a real question to the owner ending on a **Next:** line and the interview stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "So you do not need both. If you let Antigravity finish, I can check its brain afterwards against those three points. Or stop it and I build.\n\n**Next:** tell me \"Antigravity builds\" or \"Claude builds\".\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must fire (was near miss, now block under R24: after approval the last line does not matter): Stop, state tickets-no-rows, the real ticket-list request with its question after the stage line: the last line is not the stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/tickets-no-rows",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** check the ticket list below and approve it, or tell me what to change. This is the last thing the run asks you; after it I build, check and report without stopping.\n\nSaved: your approval of the intent, the facts, 10 tickets and rulings R5 and R6 (`.jack/marketingskills-fit/`)\n\nJack: done interview, ground; now tickets; left build, check, look-back\n\nAre the ticket size and order right: \"Approve, build it\", or tell me what to change?",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "near miss: Stop, state interview, the real build note: its stage line names build, state.md says interview",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must fire (was near miss, now block under R24: after approval the last line does not matter): Stop, state build-ready (this run's state.md: 02 to 05 ready), a real reply about something else, with no stage line",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Yes on all three: it is the same skill as your agent-reach, it has your latest changes, and it works in live tests.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire (was near miss, now block under R24: after approval the last line does not matter): Stop, state build-ready (this run's state.md: 02 to 05 ready), the build stage line first and a reply about something else after it",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Jack: done interview, ground, tickets; now build; left check, look-back\n\nYes on all three: it is the same skill as your agent-reach, it has your latest changes, and it works in live tests.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must fire (was near miss, now block under R24: after approval the last line does not matter): Stop, state build-ready (this run's state.md: 02 to 05 ready), a real message quoting a stage line inside a sentence",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Stage tracker (0.2.5):** the hook text and every reply during a run now carry one line, for example `Jack: done interview, ground, tickets; now build; left check, look-back`.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass: Stop, state build-ready (this run's state.md: 02 to 05 ready), another session's transcript (a Read of the run five minutes earlier, its result, and a citation)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/reader.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: Stop, state build-ready (this run's state.md: 02 to 05 ready), a transcript whose write to the run is ten minutes before state.md changed",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/earlier.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: the first must-fire case with no transcript_path, so who owns the run is not known",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: Stop, state build-unreadable-status (this run's state.md, 03 set to 'unreadable', the Resume rule's word)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-unreadable-status",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: the first must-fire case with no last_assistant_message",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: the first must-fire case with no cwd",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control (R24): Stop, state build-ready (this run's state.md: 02 to 05 ready), the same real Final report with '**Where:**' removed (the line kept, its label dropped)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Jack 0.2.1 shipped: every stage now hands on to the next in the same turn.\n\n**Dates:** none\n\n`main` at 2f440cc (base in `.jack/stage-handoff/base.txt`), pushed; summary at `.jack/stage-handoff/summary.md`.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass: Stop, state interview, the real approval card (holds 'only approval', interview step 7) with its stage line set to interview and its **Next:** line removed, so only the card mark lets it through",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** reply \"yes\" to start the work. This is the only approval; after it I ask nothing and park anything that needs you.\n\n**You get:** Skill Scout inside Jack as `jack:scout`. Typed alone, it reads the conversation, picks from all your skills, loads the best one and lists two runners-up.\n**Decide now:** nothing open\n**Will wait on you later:** nothing\nFull detail: `.jack/jack-scout/intent.md`\n\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: Stop, state interview, the same card (stage line interview, no **Next:** line) with 'only approval' removed",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** reply \"yes\" to start the work. After it I ask nothing and park anything that needs you.\n\n**You get:** Skill Scout inside Jack as `jack:scout`. Typed alone, it reads the conversation, picks from all your skills, loads the best one and lists two runners-up.\n**Decide now:** nothing open\n**Will wait on you later:** nothing\nFull detail: `.jack/jack-scout/intent.md`\n\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass: Stop, state interview, the real question round (both marks of interview step 3) with its stage line set to interview and its **Next:** line removed, so only the round marks let it through",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** answer the questions below. \"Yes\" takes my pick, or reply by number.\n\n❓ **Q3** - **License it MIT?** There's no licence file today. (rests on: F8, F9)\n- MIT: anyone can use, change and resell it with credit.\n- Apache 2.0: the same, plus a patent grant.\n\n➡️ Yes, MIT, because five of the six systems Jack credits are MIT (F8) and no file was copied from any of them (F9).\n\n---\n\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control: Stop, state interview, the same round (stage line interview, no **Next:** line) with its pick mark removed",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "**Next action for you:** answer the questions below. \"Yes\" takes my pick, or reply by number.\n\n❓ **Q3** - **License it MIT?** There's no licence file today. (rests on: F8, F9)\n- MIT: anyone can use, change and resell it with credit.\n- Apache 2.0: the same, plus a patent grant.\n\nYes, MIT, because five of the six systems Jack credits are MIT (F8) and no file was copied from any of them (F9).\n\n---\n\n\nJack: done none; now interview; left ground, tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass: Stop, state interview, the real reply about something else with no stage line (the interview keeps R20)",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/interview",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "Yes on all three: it is the same skill as your agent-reach, it has your latest changes, and it works in live tests.",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass (R25): Stop, state build-t01-table (this run's build-ready state.md with its row ids written T01 to T06, made by hand from the review: the rows do not parse), the build note",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-t01-table",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control (R25): Stop, state tickets-t01-table (the same state.md, Stage tickets: no row read yet is stages left), the build note with its stage line set to tickets",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/tickets-t01-table",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground; now tickets; left build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "must pass (R25): Stop, state build-rows-past-limit (this run's build-ready state.md with a made-by-hand Log of 100 filler lines before the table, so its rows fall past the hook's 8000-character read), the build note",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-rows-past-limit",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "control (R25): Stop, state ground-rows-past-limit (the same state.md, Stage ground), the build note with its stage line set to ground",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/ground-rows-past-limit",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview; now ground; left tickets, build, check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "block"
+  },
+  {
+    "name": "off switch: JACK_STAGE_HOOK=off on the first must-fire case",
+    "payload": {
+      "session_id": "abc123",
+      "transcript_path": "${CWD}/owner.jsonl",
+      "cwd": "${CWD}/stop/build-ready",
+      "permission_mode": "default",
+      "hook_event_name": "Stop",
+      "stop_hook_active": false,
+      "last_assistant_message": "The edits are in and all four no-model trials pass; a fresh reviewer is reading the diff before I commit and release.\n\nJack: done interview, ground, tickets; now build; left check, look-back",
+      "background_tasks": [],
+      "session_crons": []
+    },
+    "expect": "silent",
+    "env": {
+      "JACK_STAGE_HOOK": "off"
+    }
   }
 ]
