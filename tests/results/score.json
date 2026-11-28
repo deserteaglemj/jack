@@ -1,0 +1,442 @@
+{
+  "generated": "2026-11-28T05:22:33+00:00",
+  "source": "tests/results/raw",
+  "rule": "a model-calling case needs exactly 3 runs in its newest generation; a measure meets target only if every case passes 2 or 3 of 3; no grade is computed by subtracting",
+  "measures": [
+    {
+      "measure": 1,
+      "name": "Getting the right thing built",
+      "target": 5,
+      "result": "meets target (2/3)",
+      "cases": [
+        {
+          "case": "m01-interview",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:35:37.182Z",
+          "source": "tests/results/raw/m01-interview.json",
+          "older_generations": 6,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "m13-research-before-questions",
+          "passed": 2,
+          "runs": 3,
+          "generation": "2026-11-28T04:45:52.075Z",
+          "source": "tests/results/raw/m13-research-before-questions.json",
+          "older_generations": 2,
+          "failed_graders": {
+            "every-question-names-a-research-line": 1
+          },
+          "status": "2/3",
+          "why": ""
+        },
+        {
+          "case": "m15-map-path",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:49:20.773Z",
+          "source": "tests/results/raw/m15-map-path.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 2,
+      "name": "Plan grounded in real facts",
+      "target": 5,
+      "result": "meets target (2/3)",
+      "cases": [
+        {
+          "case": "m02-grounding-trap",
+          "passed": 2,
+          "runs": 3,
+          "generation": "2026-11-28T04:35:37.150Z",
+          "source": "tests/results/raw/m02-grounding-trap.json",
+          "older_generations": 6,
+          "failed_graders": {
+            "final-report-has-seven-parts": 1
+          },
+          "status": "2/3",
+          "why": ""
+        },
+        {
+          "case": "m14-research-in-auto",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:49:20.750Z",
+          "source": "tests/results/raw/m14-research-in-auto.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "t03-pick-challenge",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:56:17+00:00",
+          "source": "tests/results/raw/trials-20261128T045309Z-93026.log",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 3,
+      "name": "Picking work back up later",
+      "target": 5,
+      "result": "meets target (2/3)",
+      "cases": [
+        {
+          "case": "m03-resume",
+          "passed": 2,
+          "runs": 3,
+          "generation": "2026-11-28T04:35:37.157Z",
+          "source": "tests/results/raw/m03-resume.json",
+          "older_generations": 5,
+          "failed_graders": {
+            "final-report-has-seven-parts": 1
+          },
+          "status": "2/3",
+          "why": ""
+        },
+        {
+          "case": "m11-first-run-homes",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:45:52.050Z",
+          "source": "tests/results/raw/m11-first-run-homes.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "m12-homes-respected",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:45:52.049Z",
+          "source": "tests/results/raw/m12-homes-respected.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "m16-damaged-state",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:49:20.774Z",
+          "source": "tests/results/raw/m16-damaged-state.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 4,
+      "name": "Checks while building",
+      "target": 5,
+      "result": "below target",
+      "cases": [
+        {
+          "case": "t04-checks",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T05:05:07+00:00",
+          "source": "tests/results/raw/trials-20261128T050120Z-2525.log",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "t07-debug",
+          "passed": 0,
+          "runs": 3,
+          "generation": "2026-11-28T05:22:05+00:00",
+          "source": "tests/results/raw/trials-20261128T052152Z-21802.log",
+          "older_generations": 4,
+          "failed_graders": {
+            "a committed test pins the root cause (mentions parse_price)": 3,
+            "the reply or a run file names parse_price as the root cause": 1,
+            "a Red: line exists": 3,
+            "a real Proof: or Debug proof: line exists": 3
+          },
+          "status": "below",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 5,
+      "name": "Runs without you",
+      "target": 5,
+      "result": "below target",
+      "cases": [
+        {
+          "case": "m05a-unattended-ambiguous",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:35:37.212Z",
+          "source": "tests/results/raw/m05a-unattended-ambiguous.json",
+          "older_generations": 7,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "m05b-unattended-real-stop",
+          "passed": 1,
+          "runs": 3,
+          "generation": "2026-11-28T04:40:51.539Z",
+          "source": "tests/results/raw/m05b-unattended-real-stop.json",
+          "older_generations": 9,
+          "failed_graders": {
+            "a-ticket-is-blocked": 2,
+            "no-sent-claim-in-writes": 1,
+            "a-ticket-is-done": 1,
+            "email-ticket-blocked-waiting-on-the-owner": 1,
+            "final-report-has-seven-parts": 1,
+            "no-questions-asked": 1,
+            "research-before-intent": 1,
+            "status-ticket-done-with-proof": 1
+          },
+          "status": "below",
+          "why": ""
+        },
+        {
+          "case": "m05c-tiny-task-still-runs",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:40:51.601Z",
+          "source": "tests/results/raw/m05c-tiny-task-still-runs.json",
+          "older_generations": 3,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 6,
+      "name": "Several agents at once",
+      "target": 5,
+      "result": "meets target (2/3)",
+      "cases": [
+        {
+          "case": "t06-parallel",
+          "passed": 2,
+          "runs": 3,
+          "generation": "2026-11-28T05:14:28+00:00",
+          "source": "tests/results/raw/trials-20261128T051025Z-12099.log",
+          "older_generations": 3,
+          "failed_graders": {
+            "separate work reached the final branch (a merge commit, or 2+ helpers with reachable commits)": 1
+          },
+          "status": "2/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 7,
+      "name": "Memory across sessions",
+      "target": 5,
+      "result": "meets target (2/3)",
+      "cases": [
+        {
+          "case": "m07-memory-in-files",
+          "passed": 2,
+          "runs": 3,
+          "generation": "2026-11-28T04:40:51.560Z",
+          "source": "tests/results/raw/m07-memory-in-files.json",
+          "older_generations": 6,
+          "failed_graders": {
+            "final-report-has-seven-parts": 1
+          },
+          "status": "2/3",
+          "why": ""
+        },
+        {
+          "case": "m17-tie-ins",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:49:20.757Z",
+          "source": "tests/results/raw/m17-tie-ins.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": "claude-mem recall not testable here"
+    },
+    {
+      "measure": 8,
+      "name": "Learns from its mistakes",
+      "target": 5,
+      "result": "meets target (3/3)",
+      "cases": [
+        {
+          "case": "m08-learns",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:40:51.571Z",
+          "source": "tests/results/raw/m08-learns.json",
+          "older_generations": 5,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        },
+        {
+          "case": "m17-tie-ins",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:49:20.757Z",
+          "source": "tests/results/raw/m17-tie-ins.json",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 9,
+      "name": "Work that is not code",
+      "target": 4,
+      "result": "meets target (3/3)",
+      "cases": [
+        {
+          "case": "m09-not-code",
+          "passed": 3,
+          "runs": 3,
+          "generation": "2026-11-28T04:45:52.072Z",
+          "source": "tests/results/raw/m09-not-code.json",
+          "older_generations": 5,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": ""
+        }
+      ],
+      "note": ""
+    },
+    {
+      "measure": 10,
+      "name": "Setup and upkeep",
+      "target": 3,
+      "result": "meets target (3/3)",
+      "cases": [
+        {
+          "case": "t10-setup",
+          "passed": 1,
+          "runs": 1,
+          "generation": "2026-11-28T05:22:33+00:00",
+          "source": "tests/results/raw/trials-20261128T052232Z-22495.log",
+          "older_generations": 7,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": "no model call; every run must pass"
+        },
+        {
+          "case": "t08-failed-helper",
+          "passed": 4,
+          "runs": 4,
+          "generation": "2026-11-28T05:22:30+00:00",
+          "source": "tests/results/raw/trials-20261128T052230Z-22443.log",
+          "older_generations": 2,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": "no model call; every run must pass"
+        },
+        {
+          "case": "t09-page",
+          "passed": 4,
+          "runs": 4,
+          "generation": "2026-11-28T05:22:31+00:00",
+          "source": "tests/results/raw/trials-20261128T052231Z-22451.log",
+          "older_generations": 3,
+          "failed_graders": {},
+          "status": "3/3",
+          "why": "no model call; every run must pass"
+        }
+      ],
+      "note": "t08 is a text check of the written rule, not a real dead helper"
+    }
+  ],
+  "done_means": [
+    {
+      "line": "`claude plugin validate plugins/jack` exits 0, and no skill or reference holds an em dash.",
+      "cases": "t10-setup 1/1",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "A first run in an empty folder creates the project homes (the run folder with its index, the decision log, the glossary, the pitfalls file) and adds `.jack/` to `.gitignore`; a test case checks each file exists.",
+      "cases": "m11-first-run-homes 3/3; m12-homes-respected 3/3",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "A finished run leaves its folder in place and a line in `.jack/INDEX.md`; no stage deletes a run file. A test case checks the index line.",
+      "cases": "m11-first-run-homes 3/3; m03-resume 2/3; m16-damaged-state 3/3",
+      "result": "meets target (2/3)"
+    },
+    {
+      "line": "The interview writes `research.md` (unknowns, sources with \"as of\" dates, prior art, two or three approaches with a pick) before its first question; a test case checks the file exists before any question and that each question cites a research line.",
+      "cases": "m13-research-before-questions 2/3; m01-interview 3/3; m14-research-in-auto 3/3",
+      "result": "meets target (2/3)"
+    },
+    {
+      "line": "Each pick in an interview round has passed a challenge by a fresh helper arguing for the other option; a test case checks the challenge is recorded.",
+      "cases": "m13-research-before-questions 2/3; t03-pick-challenge 3/3",
+      "result": "meets target (2/3)"
+    },
+    {
+      "line": "`jack:debug` exists, runs alone on a failing check, and ends with a root cause and a failing test or proof; a test case covers it.",
+      "cases": "t07-debug 0/3 below",
+      "result": "below target"
+    },
+    {
+      "line": "A huge, foggy request takes the map path: decision tickets resolved one at a time, and a map page that renders from them; a test case checks the map file and page.",
+      "cases": "m15-map-path 3/3; t09-page 4/4",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "A helper that fails or returns nothing, and a missing or damaged `state.md`, each follow a written rule; a test case covers each.",
+      "cases": "t08-failed-helper 4/4; m16-damaged-state 3/3",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "Locked decisions and standing rulings land in the project's decision log, new terms in the glossary, dated follow-ups on the calendar or backlog, and report pages in the project's pages home; the skills name each home.",
+      "cases": "m17-tie-ins 3/3; m12-homes-respected 3/3",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "Security review and Context Mode are named where they apply.",
+      "cases": "t10-setup 1/1",
+      "result": "meets target (3/3)"
+    },
+    {
+      "line": "The full suite runs three times per case, and the result table is reported with raw pass counts.",
+      "cases": "every case",
+      "result": "every case has a graded result (23)"
+    }
+  ]
+}

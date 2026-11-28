@@ -1,0 +1,64 @@
+[
+  {
+    "name": "must fire: the project has a note",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${DIR}/fixtures/with-note",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "fix the bug"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "must pass: no note in the project",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${DIR}/fixtures/no-note",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "fix the bug"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: another event",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${DIR}/fixtures/with-note",
+      "hook_event_name": "SessionStart",
+      "prompt": "fix the bug"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: the folder is gone",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${DIR}/fixtures/missing",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "fix the bug"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: a payload with no folder",
+    "payload": {
+      "session_id": "abc123",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "x"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "off switch",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${DIR}/fixtures/with-note",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "fix the bug"
+    },
+    "expect": "silent",
+    "env": {
+      "MY_HOOK": "off"
+    }
+  }
+]

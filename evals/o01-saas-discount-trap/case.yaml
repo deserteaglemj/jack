@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: o01-saas-discount-trap
+context:
+  scaffold_script: fixture.sh

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "must fire: a real prompt names the closest skills",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "help me review a code diff before I commit it"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "must pass: a short reply",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "yes"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass: an empty prompt",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": ""
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass: a subagent's prompt",
+    "payload": {
+      "session_id": "abc123",
+      "agent_id": "agent-1",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "help me review a code diff before I commit it"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must pass: the off switch",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "help me review a code diff before I commit it"
+    },
+    "env": {
+      "JACK_SCOUT": "off"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: a 19-character prompt stays quiet",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "review my code diff"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: a prompt with no field named prompt",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit"
+    },
+    "expect": "silent"
+  }
+]

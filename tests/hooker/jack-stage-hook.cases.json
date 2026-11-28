@@ -1,0 +1,131 @@
+[
+  {
+    "name": "must fire: SessionStart (source startup) in a project whose .jack/hook-run/state.md says Run: active",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "SessionStart",
+      "source": "startup"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "must fire: SessionStart (source fork) in that project",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "SessionStart",
+      "source": "fork"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "must fire: a prompt whose transcript holds a Write to .jack/hook-run/state.md stamped as state.md was written",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on",
+      "transcript_path": "${CWD}/owner.jsonl"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "must pass: a prompt whose transcript holds a Read of the run five minutes earlier, its result, and a citation",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on",
+      "transcript_path": "${CWD}/reader.jsonl"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: a prompt whose transcript holds a Write to the run ten minutes before state.md changed",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on",
+      "transcript_path": "${CWD}/earlier.jsonl"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: a prompt whose transcript holds a Write, stamped now, to the longer folder .jack/hook-run-two/",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on",
+      "transcript_path": "${CWD}/longer.jsonl"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: a prompt with no transcript_path still gets the line",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "near miss: a prompt whose transcript_path is a folder still gets the line",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on",
+      "transcript_path": "${CWD}"
+    },
+    "expect": "context"
+  },
+  {
+    "name": "near miss: a PreToolUse payload, which this hook is not for",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "ls"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: SessionStart in /no-such-folder-for-this-test",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "/no-such-folder-for-this-test",
+      "hook_event_name": "SessionStart"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "unreadable: a UserPromptSubmit payload with no cwd",
+    "payload": {
+      "session_id": "abc123",
+      "hook_event_name": "UserPromptSubmit",
+      "prompt": "go on"
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "off switch: JACK_STAGE_HOOK=off at SessionStart",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "SessionStart",
+      "source": "startup"
+    },
+    "expect": "silent",
+    "env": {
+      "JACK_STAGE_HOOK": "off"
+    }
+  }
+]

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: o04-audit-psychology-pointer
+context:
+  scaffold_script: fixture.sh

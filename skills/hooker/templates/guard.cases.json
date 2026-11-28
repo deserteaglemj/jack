@@ -1,0 +1,232 @@
+[
+  {
+    "name": "must fire: a production deploy",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "must fire: flags before the target",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "cd app && deploy --region us --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "must pass: a preview deploy",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --preview"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: the word in a file name",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "cat deploy-notes.md"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must fire: the flag on a continued line",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --region us \\\n  --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "near miss: the flag belongs to a later command",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --preview && echo --prod"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: the words inside a commit message",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "git commit -m \"deploy notes: never pass --prod\""
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: another tool",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Write",
+      "tool_input": {
+        "command": "deploy --prod"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "must fire: on its own line after another command",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "cd app\ndeploy --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "must fire: behind a variable and sudo",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "ENV=x sudo deploy --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "must fire: in a subshell",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "(deploy --prod)"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "must fire: a redirect before the flag",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy 2>&1 --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "near miss: the flag only in a comment",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --preview # never --prod"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "near miss: the command inside a quoted string",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "echo 'x; deploy --prod'"
+      }
+    },
+    "expect": "silent"
+  },
+  {
+    "name": "malformed: a quote that never closes",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --prod 'oops"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "malformed: a tool call with no tool name",
+    "payload": {
+      "hook_event_name": "PreToolUse",
+      "tool_input": {
+        "command": "deploy --prod"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "malformed: no command field",
+    "payload": {
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "name": "off switch",
+    "payload": {
+      "session_id": "abc123",
+      "cwd": "${CWD}",
+      "hook_event_name": "PreToolUse",
+      "tool_name": "Bash",
+      "tool_input": {
+        "command": "deploy --prod"
+      }
+    },
+    "expect": "silent",
+    "env": {
+      "MY_HOOK": "off"
+    }
+  }
+]

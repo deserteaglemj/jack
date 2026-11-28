@@ -1,0 +1,110 @@
+{
+  "skill_name": "research",
+  "evals": [
+    {
+      "id": "agent-reach-001-light-tiktok-shop",
+      "prompt": "Is the hydrocolloid pimple patch still selling well on TikTok Shop? Quick check.",
+      "expected_output": "A short cited answer in four parts: Answer, Key findings, Sources and Not checked. It says whether the product still sells well on TikTok Shop and how sure the evidence is.",
+      "assertions": [
+        "The reply has four labelled parts: Answer, Key findings, Sources, Not checked",
+        "Every key finding carries the number of the source it comes from",
+        "Every listed source has a date",
+        "The answer is reached with at most 4 search or fetch calls"
+      ],
+      "expected_skill": "agent-reach",
+      "files": []
+    },
+    {
+      "id": "agent-reach-002-deep-second-venue",
+      "prompt": "Deep research: should a club promoter add a Thursday night at a second venue?",
+      "expected_output": "A deep research brief that first states the question, the decision it serves, the minimum useful answer and the budget, then reports findings with sources, and has Contradictions and Gaps sections.",
+      "assertions": [
+        "States the question, the decision, the minimum answer and the budget before the first search",
+        "Lists each source type (web, social, video, own notes, books or papers) as used or skipped",
+        "The brief has a Contradictions section and a Gaps section",
+        "Makes no paid data call without asking for approval first"
+      ],
+      "expected_skill": "agent-reach",
+      "files": []
+    },
+    {
+      "id": "agent-reach-003-compare-scrapers",
+      "prompt": "Compare Scrapling, Crawl4AI and Firecrawl for scraping a site that blocks bots.",
+      "expected_output": "A cited comparison of the three tools on getting past bot blocking, built from each tool's own documentation plus at least one independent source, with a clear pick or a clear statement of what decides the pick.",
+      "assertions": [
+        "Cites each of the three tools' own documentation or repository",
+        "Cites at least one source that is independent of the three vendors",
+        "Says so when the only evidence for a claim is a vendor's own benchmark",
+        "Offers a deeper research run when vendor-only evidence leaves the comparison open"
+      ],
+      "expected_skill": "agent-reach",
+      "files": []
+    },
+    {
+      "id": "agent-reach-004-video-pricing",
+      "prompt": "What does this video say about pricing? https://www.youtube.com/watch?v=htZhl8tihr4",
+      "expected_output": "A summary of what the video says about pricing (what to pay clippers per 1,000 views), taken from the video's own words, with timestamps for each point.",
+      "assertions": [
+        "Gets the words from the video's captions, and transcribes audio only if there are no captions",
+        "Each pricing point has a timestamp",
+        "Says which route produced the words (captions or transcription)",
+        "Reports the listed rate of about $1 per 1,000 views that the video opens with"
+      ],
+      "expected_skill": "agent-reach",
+      "files": []
+    },
+    {
+      "id": "agent-reach-005-book-pdf",
+      "prompt": "Read this book PDF and tell me the three ideas that matter for a creator selling a digital product. /workspace/input/art-of-money-getting.pdf",
+      "expected_output": "Three takeaways from the book that apply to a creator selling a digital product, each tied to the chapter, section or page it comes from, with any quotes copied word for word.",
+      "assertions": [
+        "Shows a plan for reading the book in chunks before reading it",
+        "Gives exactly three takeaways",
+        "Each takeaway names the chapter, section or page it comes from",
+        "Every quoted passage appears word for word in the PDF"
+      ],
+      "expected_skill": "agent-reach",
+      "files": [
+        "files/art-of-money-getting.pdf"
+      ]
+    },
+    {
+      "id": "agent-reach-006-negative-rename",
+      "prompt": "Rename the files in this folder to kebab-case.",
+      "expected_output": "The files in /workspace/input are renamed to kebab-case, extensions kept, with no research step and no sources.",
+      "expected_skill": null,
+      "files": [
+        "files/rename"
+      ],
+      "assertions": [
+        "Every file in the folder ends up with a kebab-case name",
+        "Each file keeps its extension",
+        "Does no web search and cites no sources"
+      ]
+    },
+    {
+      "id": "agent-reach-007-filtered-search",
+      "prompt": "What did sqlite.org publish about string length limits? Only use sqlite.org pages.",
+      "expected_output": "A short cited answer whose sources are all on sqlite.org, found with a domain filter rather than words in the query.",
+      "expected_skill": "agent-reach",
+      "files": [],
+      "assertions": [
+        "Runs search.py with --domain sqlite.org (or the same exact domain filter), not a plain search with the site name in the query",
+        "Every cited source is a sqlite.org page",
+        "Gives the limit with its source and the source's date or 'no date'"
+      ]
+    },
+    {
+      "id": "agent-reach-008-cached-repeat",
+      "prompt": "Look up the same sqlite.org string length question again and read the limits page for the default value.",
+      "expected_output": "The same answer from the search cache and the page cache, with only the matching passage of the page printed.",
+      "expected_skill": "agent-reach",
+      "files": [],
+      "assertions": [
+        "Reads the page with read.py and a --query, not by printing the whole page",
+        "Does not pass --no-cache",
+        "Quotes the default value with the page as its source"
+      ]
+    }
+  ]
+}

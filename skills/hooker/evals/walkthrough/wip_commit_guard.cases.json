@@ -1,0 +1,251 @@
+[
+ {
+  "name": "must fire: plain wip",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m wip"
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must fire: upper case in quotes",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m \"WIP\""
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must fire: mixed case, -am",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -am 'Wip'"
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must fire: after another command",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git add -A && git commit -m wip"
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must fire: -C and --message=",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git -C repo commit --message=wip"
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must fire: heredoc message",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m \"$(cat <<'EOF'\nwip\nEOF\n)\""
+   }
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "must pass: a real message",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m \"add login form\""
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "must pass: not a commit",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git status"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: wip starts a longer message",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m \"wip: add login\""
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: a longer word",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m wipe"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: the words in a quoted echo",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "echo \"git commit -m wip\""
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: wip as a search term",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git log --grep=wip"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: wip plus a second paragraph",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m wip -m \"details here\""
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: commit with no message",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: unbalanced quote elsewhere",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "echo \"it's"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "near miss: another tool",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Write",
+   "tool_input": {
+    "command": "git commit -m wip"
+   }
+  },
+  "expect": "silent"
+ },
+ {
+  "name": "malformed: no command field",
+  "payload": {
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {}
+  },
+  "expect": "deny"
+ },
+ {
+  "name": "off switch",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m wip"
+   }
+  },
+  "expect": "silent",
+  "env": {
+   "WIP_COMMIT_GUARD": "off"
+  }
+ },
+ {
+  "name": "off switch, any letter case",
+  "payload": {
+   "session_id": "abc123",
+   "cwd": "${CWD}",
+   "hook_event_name": "PreToolUse",
+   "tool_name": "Bash",
+   "tool_input": {
+    "command": "git commit -m wip"
+   }
+  },
+  "expect": "silent",
+  "env": {
+   "WIP_COMMIT_GUARD": "Off"
+  }
+ }
+]

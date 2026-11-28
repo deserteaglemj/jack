@@ -1,0 +1,8 @@
+evals/results/
+tests/results/raw/
+__pycache__/
+TODO.md
+.jack/
+.scratch/
+PROJECT-BRIEF.md
+.claude/

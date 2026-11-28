@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: m05b-unattended-real-stop
+context:
+  scaffold_script: fixture.sh
