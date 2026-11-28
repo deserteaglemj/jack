@@ -17,13 +17,13 @@ Then type a task: `jack: add CSV export to the invoices page`. Jack runs unatten
 - **Test first, then proof.** `build` writes the failing test before the code. `check` collects fresh evidence per ticket, scans for bad patterns and reviews each ticket and the whole change.
 - **Facts before a plan.** `ground` writes `facts.md` with claims tagged verified, cited or assumed, and a Do not list. `research` runs before every intent.
 - **Hard limits.** Jack never pushes, never merges into another branch unless you ask, and never does a real stop: money, messages, publishing, permanent deletes, account or permission changes, secrets.
-- **Skills for your own tooling.** `hooker` for Claude Code hooks, `skilly` for skills, `scout` to pick the right skill, `offer` to audit or build an offer, `debug` to find a root cause.
+- **Skills for your own tooling.** `hooker` for Claude Code hooks, `skilly` for skills, `scout` to pick the right skill, `offer` to audit or build an offer, `debug` to find a root cause, `tester` to build a check that can fail.
 
 ## Combined from
 
 Jack's wording is its own. These systems supplied the ideas, and Jack would not exist without them. Thanks to their authors. What each one contributed is listed under "Where the ideas came from" below.
 
-## The fourteen skills
+## The fifteen skills
 
 | Skill | Job |
 |---|---|
@@ -40,6 +40,7 @@ Jack's wording is its own. These systems supplied the ideas, and Jack would not 
 | `hooker` | The hook skill: makes, changes or judges a Claude Code hook in seven steps, each ending on a check: earn it with a base rate, read the current spec, write a spec card of cases, pick the failure policy, test before wiring, wire and validate, prove it live and recount. Typed by hand (`/jack:hooker`) or named on a ticket. |
 | `skilly` | The skill-authoring skill: creates a skill, adapts an outside one, updates one, tests one, or runs a checkup across skills. Hard gates: a real need, no duplicate, a failing baseline before any skill text, security and licence vetting, and a proof file that `scripts/skilly_check.py gate` accepts. Typed by hand (`/jack:skilly`) or reached from a router. |
 | `scout` | The skill picker: scans every skill on the machine (yours, the project's, every installed plugin's), ranks them for the job in the conversation, and loads the best one. A paid Claude API judge ranks candidates when a key is present. Every Jack skill calls it, and one light per-prompt hook names the three closest skills. Starts by itself when you ask which skill to use. |
+| `tester` | The test-building skill: one method for a test or check that can actually fail, for code, hooks, skill text and work that is not code. The tickets, build and check stages load it before they write a check. Typed only. |
 | `offer` | The offer skill: builds, audits or fixes an offer (core deliverable, bonuses, guarantee, urgency, name, price and payment) behind evidence gates, with `marketing-psychology` as a reference pointer, FTC legal notes, and evals. Every new commitment stays a proposal until the owner approves it. Typed by hand (`/jack:offer`) or reached from a router. |
 
 The eight stage skills are typed by hand (`/jack:check`) or reached through `jack`. Each one also works alone, for example `/jack:check` on work Jack did not plan.
@@ -69,9 +70,9 @@ Everything below comes from files in this repo. Rerunning the full suite costs a
 
 ## Limits
 
-- Claude Code only. No MCP servers, commands or agents. Five scripts (Python standard library only): `scripts/skilly_check.py` checks a skill, a folder to adopt, a set of skills and a proof file for `skilly`; `scripts/jack_page.py` draws a run's status and map as an HTML page; `scripts/jack_stage_hook.py`, the stage hook, reminds the session working an open run on each prompt, and lists open runs at session start (it blocks nothing; `JACK_STAGE_HOOK=off` in the environment switches it off); `scripts/jack_hook_test.py` tests any hook command against sample payloads for the `hooker` skill. `scripts/scout/scout.py` is the skill picker and the second hook: on each prompt it names the three closest skills from the skill folders on your machine, keeps a cache in `~/.cache/jack-scout`, never calls the API from the hook, and is switched off with `JACK_SCOUT=off`. Everything else is rules the agent follows, not code that enforces them.
+- Claude Code only. No MCP servers, commands or agents. Five scripts (Python standard library only): `scripts/skilly_check.py` checks a skill, a folder to adopt, a set of skills and a proof file for `skilly`; `scripts/jack_page.py` draws a run's status and map as an HTML page; `scripts/jack_stage_hook.py`, the stage hook, reminds the session working an open run on each prompt, and lists open runs at session start (when a turn ends mid-run it refuses the stop once and names the next stage; `JACK_STAGE_HOOK=off` in the environment switches it off); `scripts/jack_hook_test.py` tests any hook command against sample payloads for the `hooker` skill. `scripts/scout/scout.py` is the skill picker and the second hook: on each prompt it names the three closest skills from the skill folders on your machine, keeps a cache in `~/.cache/jack-scout`, never calls the API from the hook, and is switched off with `JACK_SCOUT=off`. Everything else is rules the agent follows, not code that enforces them.
 - Mostly rules the agent follows, not code that enforces them. The two hooks only add a reminder line and block nothing (`JACK_STAGE_HOOK=off` and `JACK_SCOUT=off` switch them off).
-- Version 0.4.2. It is young, and the two below-target measures above are real.
+- Version 0.5.0. It is young, and the two below-target measures above are real.
 - Tested with Sonnet on small fixtures, not on a large real codebase (`tests/README.md`).
 - Memory across sessions is only as good as claude-mem's saving. Without it, memory is the run folders and `.jack/pitfalls.md`.
 - Optional tools (plan page, failure board, claude-mem, ponytail-review, subagents) are used when present. `skills/jack/references/when-present.md` says what changes without each.
@@ -103,7 +104,7 @@ The debugging method draws on Superpowers' systematic debugging; the map path an
 ## FAQ
 
 **What is Jack for Claude Code?**
-Jack is a free Claude Code plugin of fourteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
+Jack is a free Claude Code plugin of fifteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
 
 **How do I install the Jack plugin for Claude Code?**
 Run `/plugin install jack --marketplace deserteaglemj/jack` inside Claude Code, then type `jack: ` followed by your task.

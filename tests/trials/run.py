@@ -834,7 +834,7 @@ def checks_t10(ctx):
     out.append(("claude plugin validate exits 0", r.returncode == 0,
                 f"exit {r.returncode}: {(r.stdout.strip().splitlines() or [''])[-1][:100]}"))
     skills = sorted(PLUGIN.glob("skills/*/SKILL.md"))
-    out.append(("fourteen skills (jack, eight stages with debug, research, hooker, skilly, scout and offer)", len(skills) == 14,
+    out.append(("fifteen skills (jack, eight stages with debug, research, hooker, skilly, scout, offer and tester)", len(skills) == 15,
                 f"{len(skills)}: {', '.join(p.parent.name for p in skills)}"))
     out.append(("no em dash in any skill or reference", *a_no_em_dash(PLUGIN)))
     out.append(("Security review and Context Mode are named", *a_security_and_ctx_named(PLUGIN)))

@@ -137,3 +137,11 @@
 - **Evals and trial.** Retuned `~/.claude/skills/offers/evals/evals.json` and added `skills/offer/evals/evals.json` (5 cases) plus `evals/o01..o05` for `claude plugin eval` and no-model trial `t14-offer`. t10 counts fourteen skills.
 - **Given up:** a single shared copy of the offer references (copied into `skills/offer/references/` so Jack is self-contained; `~/.claude/skills/offers` and `hormozi-offer-review` stay in place until the owner retires them). **Not proven:** paid `claude plugin eval` runs on `o01..o05` (metered, waiting on the owner).
 
+
+## 0.5.0 (2026-11-28)
+
+- **The stages chain with one yes fewer.** When the owner's "yes" to the last question round leaves nothing for him to decide and no stop needs him, the interview shows the approval card for reading and starts ground in the same turn. A yes that carries a change, an open decision, a needs-your-answer line or a stop still waits on the card. Why: in real runs the second yes was where the owner ended up typing the next stage himself.
+- **A guard when a turn ends.** `scripts/jack_stage_hook.py` now also runs on `Stop`. It refuses the stop once when the session that owns an active run ends its message on the run's stage line with stages left and nothing in the background, and names the stage and the next action. It lets the stop through on a question round, an approval card, a Final report, a paused or fully blocked run, a second stop, and any doubt. `JACK_STAGE_HOOK=off` switches it off. Replayed over 657 real turn ends it refused none wrongly; it has not yet been seen catching a real drop.
+- **`jack:tester`, the fifteenth skill.** One method for a test or check that can actually fail, for code, hooks, skill text and work that is not code, adapted from four MIT skills found in a sweep of 20 GitHub repos (credited in `skills/tester/references/attribution.md`). The tickets, build and check stages load it before they write a check. Typed only.
+- New no-model checks in t10 (the straight-on rule, the tester step) and 31 Stop cases for the hook. t10 counts fifteen skills.
+- Not proven: whether a live model follows the new lines (no paid run).
