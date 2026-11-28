@@ -301,3 +301,23 @@
 - **Reverse it if:** a live session shows it refusing fair stops the off switch and the second stop do not cover, or Claude Code gives a native way to keep a turn going; then drop the `Stop` entry in `hooks/hooks.json`.
 - **Run:** [.jack/stage-chain-guard/](.jack/stage-chain-guard/) (rulings.md R19 to R25)
 
+## 2026-11-28: a yes to the last question round starts ground when nothing is open
+
+- **Decision:** the owner approved it in the interview of this run. The approval card is shown for reading; a yes with a change, an open decision, a needs-your-answer line or a stop still waits on it.
+- **Cost if wrong:** he no longer gets a pause before the build in that case. Reverse by restoring interview step 7.
+- **Run:** `.jack/stage-chain-guard/`
+
+
+## 2026-11-28: jack:tester is the one home for how to build a check
+
+- **Decision:** the owner asked for a reference for building tests and checks, as a new skill. Built first (R1), adapted from MIT sources only, others read for ideas (R4, R10, R16), typed only (R15); tickets, build and check must load it (R9).
+- **Cost if wrong:** one more skill to keep in step with the others.
+- **Run:** `.jack/stage-chain-guard/`
+
+
+## 2026-11-28: 0.5.0 stays local until the owner has tried it
+
+- **Decision:** free proof only, no paid live trial; no public push until he says so (ticket 06).
+- **Cost if wrong:** whether a live model keeps going stays unproven.
+- **Run:** `.jack/stage-chain-guard/`
+

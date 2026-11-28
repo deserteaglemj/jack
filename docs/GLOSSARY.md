@@ -102,3 +102,6 @@ _Avoid_: Skill Scout, the router, skill search
 The paid Claude API call that ranks the top candidates for one need when a key is in the environment. Without it the session reads the candidates and the result says `judged: false`.
 _Avoid_: Jev, reranker
 
+- **Stop guard**: the part of the stage hook that runs when a turn ends and refuses the stop once while the session's own run has work left. Not "blocker" or "watchdog".
+- **Straight-on rule**: the interview rule that a yes to the last question round starts ground in the same turn when nothing is left for the owner. Not "auto-approve".
+- **Twin**: a copy of the thing under test with one rule removed, which a good check must fail. Not "mutant" or "negative fixture".
