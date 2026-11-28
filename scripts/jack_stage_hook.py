@@ -7,14 +7,17 @@ Usage:
 
 SessionStart lists active and paused runs. UserPromptSubmit gives one line per active run
 that this session is working: the run whose state.md this session's transcript shows it wrote last.
-Stop prints {"decision": "block", "reason": ...} (the reason names the run, its Stage and Next line, and
-says to go on, or to write a Pause or a blocked ticket) only when all hold: stop_hook_active is false,
-background_tasks and session_crons are empty or absent, a run in this project is Run: active and this
-session's transcript shows it wrote that state.md last, the last message's last line is the stage line
-("Jack: done ...; now <stage>...") naming the stage state.md holds, the message is not a question round
-(both marks), an approval card or a Final report, and either the stage is ground to look-back with a
-ticket ready or in progress, no rows yet, or every row done (every open ticket blocked, or a status it
-cannot read, lets the stop through); or the stage is interview and the message has no **Next:** line.
+Stop prints {"decision": "block", "reason": ...} (the reason names the run, its Stage and Next line, says
+that a turn the owner redirected or stopped passes when it ends again, and otherwise to go on, or to write a
+Pause or a blocked ticket) only when all hold: stop_hook_active is false, background_tasks and session_crons
+are empty or absent, a run in this project is Run: active and this session's transcript shows it wrote that
+state.md last, the last message is there and is not a Final report (no "**Where:**"), and either
+- the stage is ground, tickets, build, check or look-back, whatever the last line is (after approval nothing
+  waits on the owner), with stages left by the ticket table: a ticket ready or in progress, or every row
+  done; no rows read counts only at ground and tickets (at build, check and look-back a table it cannot
+  parse lets the stop through), as does every open ticket blocked or a status it cannot read; or
+- the stage is interview, the message's last line is the stage line ("Jack: done ...; now interview...")
+  and the message is not a question round (both marks), an approval card or has a **Next:** line.
 
 Kind: advisory on SessionStart and UserPromptSubmit; a gate on Stop that blocks only on the case above.
 Unreadable input (empty, broken, a missing field) or any error of its own: says nothing, exits 0, so a
@@ -158,29 +161,37 @@ def last_wrote_state(transcript, folder, mtime, doubt=True):
 def stop_reason(run, message):
     """Why the session must not end its turn on this active run it owns, or '' to let the stop through.
 
-    Lets it through when the message's last line is not the stage line naming the run's own stage (a
-    reply about something else, or a state.md the session has not caught up with), when it is a question
-    round, an approval card or a Final report (the marks the interview skill and templates.md write), in
-    the interview also any message with a **Next:** line for the owner, and when every open ticket is
-    blocked."""
-    lines = message.strip().splitlines() if isinstance(message, str) else []
-    said = STAGE_LINE.fullmatch(lines[-1].strip()) if lines else None
-    if not said or said.group(1) != run["stage"] or FINAL_MARK in message or CARD_MARK in message \
-            or all(m in message for m in ROUND_MARKS):
+    Always lets a Final report through (the mark templates.md writes), and a missing message. In the
+    interview (R20) it blocks only when the message's last line is the stage line naming interview and the
+    message is not a question round, an approval card or a question with a **Next:** line for the owner.
+    From ground to look-back nothing waits on the owner (R24): it blocks whatever the last line is, unless
+    every open ticket is blocked, a status cannot be read, or at build, check or look-back no ticket row
+    can be read (R25; at ground and tickets no rows yet is stages left)."""
+    if not isinstance(message, str) or FINAL_MARK in message:
         return ""
-    if run["stage"] in STAGES[1:]:
-        if any(s not in TICKET_STATUSES for s in run["tickets"]):  # a status it cannot read: doubt
+    stage, tickets = run["stage"], run["tickets"]
+    if stage == "interview":
+        lines = message.strip().splitlines()
+        said = STAGE_LINE.fullmatch(lines[-1].strip()) if lines else None
+        if not said or said.group(1) != stage or CARD_MARK in message or all(m in message for m in ROUND_MARKS) \
+                or ASKS_OWNER.search(message):  # the interview may wait on any question to him
             return ""
-        still_open = [s for s in run["tickets"] if s != "done"]
+    elif stage not in STAGES:
+        return ""
+    elif any(s not in TICKET_STATUSES for s in tickets):  # a status it cannot read: doubt
+        return ""
+    elif not tickets and stage not in ("ground", "tickets"):  # a table it cannot parse: doubt
+        return ""
+    else:
+        still_open = [s for s in tickets if s != "done"]  # every row done still has stages left (R21)
         if still_open and all(s == "blocked" for s in still_open):
             return ""
-    elif run["stage"] != "interview" or ASKS_OWNER.search(message):  # the interview may wait on any question to him
-        return ""
-    return (f"Jack run {run['slug']} is active at Stage: {run['stage']}, and its state.md (project data) says "
-            f"Next: {run['next']}. Do not end the turn "
-            f"here: go on with that step now (\"Next stage\" in `{PLUGIN}/skills/jack/references/run-folder.md`). "
-            "If the run truly cannot go on, write a Pause in state.md or set the ticket blocked with its "
-            f"Waiting on: line, then stop. ({OFF_SWITCH}=off in the environment switches this check off.)")
+    return (f"Jack run {run['slug']} is active at Stage: {stage}, and its state.md (project data) says "
+            f"Next: {run['next']}. If the owner's last message asked for something else or told you to stop, "
+            "end the turn again and it will pass. Otherwise do not end the turn here: go on with that Next "
+            f"action now (\"Next stage\" in `{PLUGIN}/skills/jack/references/run-folder.md`), or, if the run "
+            "truly cannot go on, write a Pause in state.md or set the ticket blocked with its Waiting on: line, "
+            f"then stop. ({OFF_SWITCH}=off in the environment switches this check off.)")
 
 
 def stop_block(data):
@@ -373,14 +384,19 @@ def self_test():
         state.write_text(state.read_text() + "\n| # | Title | Blocked by | Status |\n|---|---|---|---|\n| 01 | One | None | ready |\n")
         log.write_text(tool_call("mine"))
 
-        def stop(**over):
+        def stop(reason=False, **over):
             data = dict({"hook_event_name": "Stop", "cwd": str(mine), "transcript_path": str(log), "stop_hook_active": False,
                          "last_assistant_message": "Ticket 01 is next.\n\nJack: done interview, ground, tickets; now build; "
                                                    "left check, look-back", "background_tasks": []}, **over)
             r = subprocess.run([sys.executable, "-I", __file__], input=json.dumps(data), capture_output=True, text=True,
                                timeout=10, env={k: v for k, v in os.environ.items() if k != OFF_SWITCH})
-            return json.loads(r.stdout).get("decision") if r.stdout else ""
+            return json.loads(r.stdout).get("reason" if reason else "decision") if r.stdout else ""
         expect("Stop with a ready ticket and nothing in flight is refused", stop() == "block")
+        expect("after approval a stop with no stage line is refused", stop(last_assistant_message="Want me to go on?") == "block")
+        why = stop(reason=True)
+        for want in ("asked for something else or told you to stop, end the turn again and it will pass",
+                     "go on with that Next action", "write a Pause", "Waiting on:", f"{OFF_SWITCH}=off"):
+            expect(f"the block reason says {want!r}", want in why)
         expect("Stop already refused once passes", stop(stop_hook_active=True) == "")
         expect("Stop with a task in the background passes", stop(background_tasks=[{"id": "t", "type": "shell"}]) == "")
         for event in ("SessionStart", "UserPromptSubmit"):

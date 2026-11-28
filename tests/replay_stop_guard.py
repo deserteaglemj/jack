@@ -15,7 +15,9 @@ What it cannot know, and how it guesses:
   its text unknown until the next Write or Read; a write by a helper or another session is not seen, so
   the stage can be stale; "state unknown" means no full text is known at that moment. When it is unknown
   and the last message's last line is the stage line ("Jack: done ...; now <stage>"), that stage is used
-  with no ticket rows and Run: taken as active, and the line says so: a guess that leans toward BLOCK.
+  with no ticket rows and Run: taken as active, and the line says so. With no rows the rule blocks only at
+  interview, ground and tickets (R25), so at build, check and look-back an unknown state.md shows as allow,
+  and a turn with no stage line and no known state.md is not judged at all: drops there are not counted.
 - Who owns the run: the hook asks whether this session's tool call is stamped when state.md was last
   modified. Here a run is owned when this session wrote its state.md earlier in the file, the run it
   wrote last first; a later write by another session is not seen.
@@ -72,23 +74,26 @@ def last_stage_line(message):
 
 
 def label(message, run, in_flight):
+    """Which allow of stop_reason let the stop through, in the order it tests them."""
     if in_flight:
         return f"allow: {in_flight} task(s) in flight"
-    said = last_stage_line(message)
-    if not said:
-        return "allow: last line is not a stage line (a reply outside the run)"
-    if said != run["stage"]:
-        return f"allow: the stage line says {said}, state.md says {run['stage']}"
     if hook.FINAL_MARK in message:
         return "allow: Final report"
-    if hook.CARD_MARK in message:
-        return "allow: approval card"
-    if all(m in message for m in hook.ROUND_MARKS):
-        return "allow: question round"
-    if run["stage"] == "interview" and hook.ASKS_OWNER.search(message):
+    if run["stage"] == "interview":
+        said = last_stage_line(message)
+        if not said:
+            return "allow: interview, last line is not a stage line (a reply outside the run)"
+        if said != run["stage"]:
+            return f"allow: interview, the stage line says {said}"
+        if hook.CARD_MARK in message:
+            return "allow: interview, approval card"
+        if all(m in message for m in hook.ROUND_MARKS):
+            return "allow: interview, question round"
         return "allow: interview, a question to the owner (**Next:** line)"
     if run["stage"] not in hook.STAGES:
         return f"allow: stage {run['stage']}"
+    if not run["tickets"]:
+        return f"allow: no ticket row it can read at {run['stage']}"
     return "allow: every open ticket blocked, or a status it cannot read"
 
 
@@ -170,7 +175,7 @@ def replay(path, date, tmp, out):
                     " (stage from the message's own stage line; state.md and Run: unknown)" if run.get("guess") else "")
                 known = (f"{slug}: Stage {run['stage']}, tickets "
                          f"{','.join(run['tickets']) or 'none'}, Next: {run['next'][:60]}")
-            msg = " ".join(last_text.split())[:110]
+            msg = " ".join(last_text.split())[-150:]
             out.write(f"{os.path.basename(path)[:8]} {stamp[:19]} | {verdict} | {known} | last: {msg}\n")
             last_text = ""
     return seen
