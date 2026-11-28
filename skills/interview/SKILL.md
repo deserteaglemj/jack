@@ -1,12 +1,12 @@
 ---
 name: interview
-description: "Jack stage 1: researches first, then interviews the owner in rounds of numbered questions, each with a recommended pick that has survived a challenge, until every decision is settled (as a map of decision tickets when the work is huge or foggy), then writes intent.md, runs the builder check and asks him once, on a short approval card, for the one approval of the run. Type /jack:interview <idea>, or reach it through jack when he asks to be interviewed or grilled."
+description: "Jack stage 1: researches first, then interviews the owner in rounds of numbered questions, each with a recommended pick that has survived a challenge, until every decision is settled (as a map of decision tickets when the work is huge or foggy), then writes intent.md, runs the builder check and asks him once, on a short approval card, for the one approval of the run (or shows the card for reading and goes on, when his yes to the last round leaves nothing open). Type /jack:interview <idea>, or reach it through jack when he asks to be interviewed or grilled."
 disable-model-invocation: true
 ---
 
 # Interview
 
-Goal: the right thing gets built. Nothing is planned until the owner has approved a written intent, and he approves once: the question rounds, then one approval card (step 7).
+Goal: the right thing gets built. Nothing is planned until the owner has approved a written intent, and he approves once: the question rounds, then one approval card (step 7), or his yes to the last round when it leaves nothing open.
 
 Shared files are in `${CLAUDE_PLUGIN_ROOT}/skills/jack/references/` (if that name shows unexpanded, it is the folder two levels above this file). Read `run-folder.md`, `rulings-and-stops.md`, `research-step.md` and `templates.md` before step 1.
 
@@ -62,7 +62,7 @@ Every decision the work needs is a node in a **design tree**: settling one decis
    - his to decide: it goes on the approval card of step 7 under **Decide now**, with your recommended pick and its reason. Run "Pick challenge" in `rulings-and-stops.md` on those picks first (`C<n>` entries, as for a round). Never send it as a round of its own. A question with no sensible pick (a fact only he has) goes on the card marked "needs your answer".
    Done when every returned question is answered, ruled, or queued for the card with its challenged pick.
 
-7. **The one approval.** This is the only approval of the run: it covers the intent and the ticket list that follows, and after it he is asked nothing. Send the **approval card**, never `intent.md` itself: do not paste the intent, the plan, the research or a list of files to change. He reads the card in under a minute and decides. Layout:
+7. **The one approval.** This is the only approval of the run: it covers the intent and the ticket list that follows, and after it he is asked nothing (when nothing is open, his yes to the last round already gave it: "Straight on" below). Send the **approval card**, never `intent.md` itself: do not paste the intent, the plan, the research or a list of files to change. He reads the card in under a minute and decides. Layout:
 
    ```
    **Next action for you:** reply "yes" to start the work. This is the only approval; after it I ask nothing and park anything that needs you.
@@ -81,9 +81,10 @@ Every decision the work needs is a node in a **design tree**: settling one decis
    - **12 lines at most** between the two bold action lines. **Decide now**, **Will wait on you later** and the Given up line never drop, and are the only parts allowed to push the card past 12. When the parts need more: **Left out** drops first, then **I chose for you** shrinks to its Given up line (which never drops when the intent has one), then **Done when** shrinks to one line.
    - **One "yes" takes everything**: it approves the intent and takes every pick under Decide now. A reply by number changes that pick only, is final, and still approves the rest; write it under Locked in his words. A "needs your answer" line changes the closing **Next:** line to `reply "yes" with your answer to <n>`, and the card is not approved until that answer arrives.
    - **Write the card as chat text**, never a pop-up. Change the intent and send the card again until he approves.
+   - **Straight on when nothing is open.** When his "yes" to the last question round leaves nothing under Decide now, no "needs your answer" line and no line under Stops for the owner in `intent.md`, that yes is the approval: show the card for reading only, add `Approved: <date> by the owner (last round)`, and start ground in the same turn; a yes that carries a change, an open decision, a "needs your answer" line or a stop for the owner still waits on the card. The reading card is the layout above with its first line replaced by `**For reading:** your "yes" to the last round approved this, and work has started.` and its last line by `**Next:** nothing; I am on ground now.`
 
-   Then add the last line `Approved: <date> by the owner` and set `Stage: ground` in `state.md`. In the same turn as his approval, follow "Next stage" in `run-folder.md`: read `${CLAUDE_PLUGIN_ROOT}/skills/ground/SKILL.md` in full and go on (or the stage after it, when `facts.md` already exists). His approval is not a place to stop, recap or ask what is next. No later stage asks him to approve anything.
-   Done when the card was sent in that layout within its cap and `intent.md` ends in that `Approved:` line. The next stage has been read and started. From here the intent is frozen: only he changes it.
+   Then add the last line `Approved: <date> by the owner` (straight on: `Approved: <date> by the owner (last round)`) and set `Stage: ground` in `state.md`. In the same turn as his approval, follow "Next stage" in `run-folder.md`: read `${CLAUDE_PLUGIN_ROOT}/skills/ground/SKILL.md` in full and go on (or the stage after it, when `facts.md` already exists). His approval is not a place to stop, recap or ask what is next. No later stage asks him to approve anything.
+   Done when the card (or the reading card) was sent in that layout within its cap and `intent.md` ends in that `Approved:` line. The next stage has been read and started. From here the intent is frozen: only he changes it.
 
 ## Map
 

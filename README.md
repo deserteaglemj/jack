@@ -29,7 +29,7 @@ Jack's wording is its own. These systems supplied the ideas, and Jack would not 
 |---|---|
 | `jack` | Entry. Picks the path (auto, interview, size gate), resumes a run, shows status. The only skill the agent can start on its own. |
 | `auto` | The unattended run: zero questions, open decisions become recorded rulings, real stops become blocked tickets. |
-| `interview` | Research first, then rounds of numbered questions, each with a pick that a fresh helper has argued against, a builder check, and one short approval card: the only approval of the run. Huge or foggy work takes the map path: decision tickets settled one at a time. |
+| `interview` | Research first, then rounds of numbered questions, each with a pick that a fresh helper has argued against, a builder check, and one short approval card: the only approval of the run (when his yes to the last round leaves nothing open, the card is shown for reading and the work goes on). Huge or foggy work takes the map path: decision tickets settled one at a time. |
 | `ground` | Reads the real sources and writes `facts.md`: tagged claims, a code map, a Do not list. |
 | `tickets` | Thin tracer-bullet tickets, one file each, with blockers, status, the skills to load and checkable pass criteria. |
 | `build` | Builds the frontier test first, one worktree per helper, merged behind a build-and-test gate; a stuck ticket halts as blocked. |

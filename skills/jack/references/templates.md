@@ -12,7 +12,7 @@ Stage: interview | ground | tickets | build | check | look-back | finished
 Run: active | paused | finished
 Integration branch: <branch, or none>
 Worktree: <path, or none>
-Tickets approved: <date> by the owner (one approval) | auto | size gate | self-checked, or no
+Tickets approved: <date> by the owner (one approval) | by the owner (last round) | auto | size gate | self-checked, or no
 Page: <run folder>/page.html, or none: no shell
 Next: <one concrete action>
 
@@ -46,7 +46,7 @@ Next: <one concrete action>
 
 **Not now:** left out on purpose (deferred).
 
-Approved: <date> by the owner | auto (rulings R1 to R<n>) | size gate
+Approved: <date> by the owner | by the owner (last round) | auto (rulings R1 to R<n>) | size gate
 ```
 
 A size-gate intent is three lines (Goal, Done means, Not now) plus the `Approved:` line.

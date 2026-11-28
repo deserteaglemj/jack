@@ -475,6 +475,49 @@ def a_tester_required(root, stages=TESTER_STAGES):
                      if not bad else f"no required jack:tester step in: {', '.join(bad)}")
 
 
+STRAIGHT_ON = {  # the parts of the rule, each in the skills' own words
+    "the last round's yes": r'"yes" to the last question round',
+    "nothing under Decide now": r"nothing under Decide now",
+    "no needs-your-answer line": r'no "needs your answer" line',
+    "no stop for the owner": r"no line under Stops for the owner",
+    "card for reading only": r"card for reading only",
+    "the Approved line": re.escape("`Approved: <date> by the owner (last round)`"),
+    "ground in the same turn": r"start ground in the same turn",
+    "a yes with a change waits": r'a yes that carries a change, an open decision, a "needs your answer" line or a stop '
+                                 r"for the owner still waits on the card",
+}
+READING_CARD = {"says it is for reading and work has started": r"\*\*For reading:\*\*[^\n`]*work has started",
+                "its Next line is exactly 'nothing; I am on ground now.'": r"\*\*Next:\*\* nothing; I am on ground now\.`"}
+
+
+def passages(text):
+    """A paragraph or one list item: what one rule must sit in."""
+    return re.split(r"\n\s*\n|\n(?=\s*(?:[-*] |\d+\. ))", text)
+
+
+def a_straight_on_rule(root):
+    """Reads the whole interview SKILL.md and run-folder.md: some one passage in each holds every pattern of
+    STRAIGHT_ON (the interview's also READING_CARD), with no not, never or don't within 30 characters before
+    "start ground", and the rule sentence is word for word the same in both. Other wordings that weaken or
+    reverse the rule (for example "wait for his reply before you start ground") are left to the reader."""
+    files = {"interview": Path(root) / "skills" / "interview" / "SKILL.md",
+             "run-folder": Path(root) / "skills" / "jack" / "references" / "run-folder.md"}
+    found = {}
+    for name, p in files.items():
+        txt = p.read_text() if p.is_file() else ""
+        need = dict(STRAIGHT_ON, **(READING_CARD if name == "interview" else {}))
+        best = min(([k for k, pat in need.items() if not re.search(pat, para)] for para in passages(txt)
+                    if not re.search(r"(?i)\b(?:not|never|don't)\b[^.;]{0,30}start ground", para)),
+                   key=len, default=list(need))
+        if best:
+            return False, f"{name}: no one passage holds: {', '.join(best)}"
+        m = re.search(r'When his "yes" to the last question round.*?still waits on the card\.', txt, re.S)
+        found[name] = " ".join(m.group(0).split()) if m else ""
+    if found["interview"] != found["run-folder"]:
+        return False, "the rule sentence differs between interview step 7 and run-folder.md"
+    return True, "interview step 7 and run-folder.md hold the straight-on rule and its exceptions in the same words"
+
+
 def a_no_em_dash(root):
     hits = [str(f.relative_to(root)) for f in sorted((Path(root) / "skills").rglob("*"))
             if f.is_file() and EM_DASH in f.read_text(errors="ignore")]
@@ -836,6 +879,8 @@ def checks_t10(ctx):
     out.append(("text check: run-folder.md has the Next stage rule and every stage before look-back names it",
                 rule and ok, why if rule else "run-folder.md has no '## Next stage' section"))
     out.append(("text check: tickets, build and check load jack:tester before writing a check", *a_tester_required(PLUGIN)))
+    out.append(("text check: a yes to the last round with nothing open starts ground in the same turn "
+                "(interview step 7 and run-folder.md, same words)", *a_straight_on_rule(PLUGIN)))
     return out
 
 
@@ -1150,6 +1195,28 @@ def self_test():
         cp = tw / "skills" / ("build" if edit is None else "check") / "SKILL.md"
         cp.write_text(re.sub(r"(?m)^.*jack:tester.*\n", "", cp.read_text()) if edit is None else edit(cp.read_text()))
         expect(f"t10 loophole: jack:tester step {name}", a_tester_required(tw)[0], False)
+    expect("t10 straight-on rule good", a_straight_on_rule(PLUGIN)[0], True)
+    rule = re.compile(r'When his "yes" to the last question round.*?still waits on the card\.', re.S)
+    for name, where, edit in (
+            ("removed", "interview", lambda t: rule.sub("", t)),
+            ("same turn dropped", "interview", lambda t: t.replace("start ground in the same turn", "start ground")),
+            ("turned into its opposite", "interview",
+             lambda t: t.replace("and start ground in the same turn", "and do not start ground in the same turn")),
+            ("split over two passages", "interview", lambda t: t.replace("that yes is the approval:", "that yes is the approval:\n\n")),
+            ("exception dropped", "interview", lambda t: t.replace(" still waits on the card", " goes on")),
+            ("worded differently in run-folder", "run-folder",
+             lambda t: t.replace("in `intent.md`, that yes", "in the intent, that yes")),
+            ("removed from run-folder", "run-folder", lambda t: rule.sub("", t)),
+            ("reading card asks for a reply", "interview", lambda t: t.replace("**Next:** nothing;", "**Next:** reply \"yes\";")),
+            ("reading card adds a reply after nothing", "interview",
+             lambda t: t.replace("nothing; I am on ground now.", "nothing; but reply \"yes\" to start."))):
+        tw = tmp / f"straight-{name.replace(' ', '-')}"
+        shutil.copytree(PLUGIN / "skills", tw / "skills")
+        cp = tw / "skills" / ("interview/SKILL.md" if where == "interview" else "jack/references/run-folder.md")
+        before = cp.read_text()
+        cp.write_text(edit(before))
+        expect(f"t10 loophole: straight-on rule {name} (copy changed)", cp.read_text() != before, True)
+        expect(f"t10 loophole: straight-on rule {name}", a_straight_on_rule(tw)[0], False)
 
     # t09: the real script renders; fake scripts that drop a title or crash on an empty state.md fail
     script = PLUGIN / "scripts" / "jack_page.py"

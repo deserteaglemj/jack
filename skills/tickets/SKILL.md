@@ -10,7 +10,7 @@ Goal: work that any fresh session can pick up cold.
 
 Shared files are in `${CLAUDE_PLUGIN_ROOT}/skills/jack/references/` (if that name shows unexpanded, it is the folder two levels above this file). Read `run-folder.md`, `rulings-and-stops.md` and the ticket part of `templates.md` before step 1.
 
-**Mode** comes from `state.md`. No mode asks the owner anything here: in interview mode his one approval (the interview's approval card) already covers the ticket list. **Used alone**: the source is the spec or intent the request names, the tickets go to `.jack/<slug>/issues/` (a run folder made by "New run" in `run-folder.md`, after "First run in a project" if `.jack/homes.md` is missing), and the mode is interview.
+**Mode** comes from `state.md`. No mode asks the owner anything here: in interview mode his one approval (the interview's approval card, or his yes to the last round when nothing was open) already covers the ticket list. **Used alone**: the source is the spec or intent the request names, the tickets go to `.jack/<slug>/issues/` (a run folder made by "New run" in `run-folder.md`, after "First run in a project" if `.jack/homes.md` is missing), and the mode is interview.
 
 ## Slicing rules
 
@@ -43,7 +43,7 @@ Each criterion is a check someone can run, with the result that passes.
    Ask nothing, in every mode: the list is not shown to the owner for approval. Write `R<n>` in `rulings.md` for any slicing choice that would change what gets built.
    Done when the check finds nothing to fix.
 
-4. **Record.** Set `Tickets approved:` and `Stage: build` in `state.md`. The value is `<date> by the owner (one approval)` when `intent.md` ends in `Approved: <date> by the owner`, `<date> auto` or `<date> size gate` in those modes, and `<date> self-checked` when this skill was used alone and no intent is approved yet. With the plan page present (`when-present.md`), add one step per ticket.
+4. **Record.** Set `Tickets approved:` and `Stage: build` in `state.md`. The value is `<date> by the owner (one approval)` when `intent.md` ends in `Approved: <date> by the owner`, `<date> by the owner (last round)` when it ends in `Approved: <date> by the owner (last round)`, `<date> auto` or `<date> size gate` in those modes, and `<date> self-checked` when this skill was used alone and no intent is approved yet. With the plan page present (`when-present.md`), add one step per ticket.
    Done when `state.md` shows the approval line and its table matches the ticket files.
 
 Then follow "Next stage" in `run-folder.md` in the same turn: with an approved `intent.md` that means reading `${CLAUDE_PLUGIN_ROOT}/skills/build/SKILL.md` in full and going on; used alone without one, the rule sends you back for the intent first. The end of this stage is not a place to stop, report or ask.
