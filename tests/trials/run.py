@@ -712,6 +712,9 @@ def hook_fixture(folder):
             {"type": kind, "name": tool, "input": {"file_path": f"/project/.jack/{run}/state.md"}}]}},
             separators=(",", ":")) + "\n"
 
+    # one project per Stop case, each holding a state.md copied from a real run (tests/hooker/stop-states/)
+    for state in sorted((PLUGIN / "tests" / "hooker" / "stop-states").glob("*.md")):
+        write(folder / "stop" / state.stem / ".jack" / "hook-run" / "state.md", state.read_text())
     write(folder / "owner.jsonl", line("Write", 0))
     # a Read five minutes before state.md changed, its result arriving now, and a citation
     write(folder / "reader.jsonl", line("Read", 300) + line("Read", 0, kind="tool_result")
