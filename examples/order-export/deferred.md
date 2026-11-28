@@ -1,0 +1,2 @@
+- Undated follow-up: add a JSON export next to the CSV one (from the whole-change review, ticket 01): worth doing when a client asks for it.
+- Dated follow-up, due 2027-01-05: re-run the export on the December orders and compare the totals with the bank statement (from the whole-change review, ticket 02).
