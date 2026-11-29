@@ -28,6 +28,8 @@ jack: add CSV export to the invoices page
 
 Jack runs unattended and reports at the end. Want questions first? Type `jack, interview me about the invoice export`. MIT licensed, no account.
 
+Release notes and new skills by email: [quis.space/jack](https://quis.space/jack). Optional.
+
 ## What a run leaves behind
 
 Every run writes a folder you can read, hand to a client, or resume in a fresh session. A sample is in [`examples/order-export/`](examples/order-export/).
