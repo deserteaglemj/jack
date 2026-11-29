@@ -204,7 +204,7 @@
     "expect": "block"
   },
   {
-    "name": "must fire: Stop, state interview (ais-os antigravity-claude-sync's state.md at the interview), a real progress note ending in the interview stage line, no round, card or Next line",
+    "name": "must fire: Stop, state interview (another project's state.md at the interview), a real progress note ending in the interview stage line, no round, card or Next line",
     "payload": {
       "session_id": "abc123",
       "transcript_path": "${CWD}/owner.jsonl",
