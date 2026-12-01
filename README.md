@@ -8,7 +8,7 @@
 **One line in. Shipped, proven work out.** A Claude Code plugin that plans the work, builds it test first, checks it with fresh evidence, and writes down what it decided.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-d7263d)](LICENSE)
-![Version 0.5.0](https://img.shields.io/badge/version-0.5.0-d7263d)
+![Version 0.5.0](https://img.shields.io/badge/version-0.5.1-d7263d)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d7263d)
 [![Evals: 8 of 10 measures meet target](https://img.shields.io/badge/evals-8%20of%2010%20measures-d7263d)](#proof)
 
@@ -73,6 +73,7 @@ Every run writes a folder you can read, hand to a client, or resume in a fresh s
 | `scout` | Finds the best installed skill for the job. |
 | `tester` | Builds a test or check that can actually fail. |
 | `offer` | Builds or audits an offer behind evidence gates. |
+| `domain` | Finds the best domain names and every ending each can have (.com, .co and more), with prices. |
 
 Full descriptions: [docs/skills.md](docs/skills.md). How a run moves through them: [docs/how-a-run-works.md](docs/how-a-run-works.md).
 
@@ -91,7 +92,7 @@ Everything below comes from files in this repo. Rerunning the full suite costs a
 ## Limits
 
 - Mostly rules the agent follows, not code that enforces them. The two hooks add reminder lines; the one thing they block is a turn that ends mid-run, which the stage hook refuses once (`JACK_STAGE_HOOK=off` and `JACK_SCOUT=off` switch them off).
-- Version 0.5.0. It is young, and the two below-target measures above are real.
+- Version 0.5.1. It is young, and the two below-target measures above are real.
 - Tested with Sonnet on small fixtures, not on a large real codebase (`tests/README.md`).
 - Memory across sessions is only as good as claude-mem's saving. Without it, memory is the run folders and `.jack/pitfalls.md`.
 - Optional tools (plan page, failure board, claude-mem, ponytail-review, subagents) are used when present. `skills/jack/references/when-present.md` says what changes without each.
@@ -116,7 +117,7 @@ Jack's wording is its own. These systems supplied the ideas, and Jack would not 
 ## FAQ
 
 **What is Jack for Claude Code?**
-Jack is a free Claude Code plugin of fifteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
+Jack is a free Claude Code plugin of sixteen skills. Give it one line and it plans the work, builds it test first, checks it with fresh evidence and writes down what it decided. The result is a folder in your project you can read and hand to a client.
 
 **How do I install the Jack plugin for Claude Code?**
 Run `/plugin install jack --marketplace deserteaglemj/jack` inside Claude Code, then type `jack: ` followed by your task.
@@ -133,7 +134,7 @@ Jack adds no server of its own, and its hooks run local Python. Two optional fea
 ## More
 
 - [How a run works](docs/how-a-run-works.md)
-- [The fifteen skills](docs/skills.md)
+- [The sixteen skills](docs/skills.md)
 - [Limits](docs/limits.md)
 - [Where the ideas came from](docs/credits.md)
 - [Glossary](docs/GLOSSARY.md) and [decision log](docs/decisions/log.md)

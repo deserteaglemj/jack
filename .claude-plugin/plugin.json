@@ -1,6 +1,6 @@
 {
   "name": "jack",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Jack takes one line to shipped, proven work: an intent, grounded facts, small tickets, a build with tests first, fresh proof and review, and a look-back that teaches the next run. Runs unattended by default, or interviews you first when you ask.",
   "author": { "name": "Marquis Jackson" },
   "keywords": ["planning", "build", "tickets", "tdd", "review", "unattended", "agents"]

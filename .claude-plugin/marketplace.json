@@ -9,7 +9,7 @@
       "name": "jack",
       "source": "./",
       "description": "Takes one line to shipped, proven work: intent, grounded facts, tickets, test-first build, fresh proof and review, look-back. Unattended by default; interviews you when you ask.",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "author": { "name": "Marquis Jackson" },
       "category": "productivity",
       "keywords": ["planning", "build", "tickets", "tdd", "review", "unattended", "agents"]

@@ -1,4 +1,4 @@
-# The fifteen skills
+# The sixteen skills
 
 | Skill | Job |
 |---|---|
@@ -17,5 +17,6 @@
 | `scout` | The skill picker: scans every skill on the machine (yours, the project's, every installed plugin's), ranks them for the job in the conversation, and loads the best one. A paid Claude API judge ranks candidates when a key is present. Every Jack skill calls it, and one light per-prompt hook names the three closest skills. Starts by itself when you ask which skill to use. |
 | `tester` | The test-building skill: one method for a test or check that can actually fail, for code, hooks, skill text and work that is not code. The tickets, build and check stages load it before they write a check. Typed only. |
 | `offer` | The offer skill: builds, audits or fixes an offer (core deliverable, bonuses, guarantee, urgency, name, price and payment) behind evidence gates, with `marketing-psychology` as a reference pointer, FTC legal notes, and evals. Every new commitment stays a proposal until the owner approves it. Typed by hand (`/jack:offer`) or reached from a router. |
+| `domain` | Finds the best domain names, then shows each one across every ending (.com, .co, .net, .io, .ai, .app and more) with first-year and renewal prices, aftermarket links, a USPTO and handle screen on the finalists, and a ranked pick. Loads by itself on a domain request or typed as `/jack:domain`; never buys without the user's "buy it". Adapted from coreyhaines31/makerskills (MIT). |
 
 The eight stage skills are typed by hand (`/jack:check`) or reached through `jack`. Each one also works alone, for example `/jack:check` on work Jack did not plan.

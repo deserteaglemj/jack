@@ -145,3 +145,8 @@
 - **`jack:tester`, the fifteenth skill.** One method for a test or check that can actually fail, for code, hooks, skill text and work that is not code, adapted from four MIT skills found in a sweep of 20 GitHub repos (credited in `skills/tester/references/attribution.md`). The tickets, build and check stages load it before they write a check. Typed only.
 - New no-model checks in t10 (the straight-on rule, the tester step) and 41 Stop cases for the hook. t10 counts fifteen skills.
 - Not proven: whether a live model follows the new lines (no paid run).
+
+## 0.5.1 (2026-12-01)
+
+- **`jack:domain`, the sixteenth skill.** Finds the best domain names, then shows each across every ending (.com and .co by default, then .net, .io, .ai, .app and any that fits the business) with first-year and renewal prices, aftermarket links, a USPTO and handle screen, and a ranked pick. Adapted through `skilly` from coreyhaines31/makerskills `domain` (MIT, commit 402942c); its Domainr, Namecheap and `npx unclaimed` steps were dropped. New script `skills/domain/scripts/tld_grid.py` (three states, RDAP fallback, Vercel prices) with `--self-test`.
+- t10 counts sixteen skills.
